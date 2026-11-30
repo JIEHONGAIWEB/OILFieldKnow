@@ -1,6 +1,6 @@
 # 助手详细文档(Agents Detail)
 
-本页汇总仓库内全部 **17 个助手条目**的用途、规则、输入输出、定义文件与启动调用方式。
+本页汇总仓库内全部 **18 个助手条目**的用途、规则、输入输出、定义文件与启动调用方式。
 返回入口:[DIRECTORY-INDEX.md](../DIRECTORY-INDEX.md)
 
 ---
@@ -26,6 +26,7 @@
 | [discuss-docs](#discuss-docs) | Copilot 角色提示词 | [discuss-docs.agent.md](copilot/discuss-docs.agent.md) | 文件未定义启动方式(待确认) |
 | [docs-analysis](#docs-analysis) | 文档目录规范 | [docs-analysis.agent.md](copilot/docs-analysis.agent.md) | 不可直接调用,作为规范参考 |
 | [angularDeveloper 模板](#angulardeveloper-模板) | Copilot Agent 模板 | [angularDeveloper.agent.md](copilot/angularDeveloper.agent.md) | 未完成,暂无启动方式 |
+| [check-bulk-import](#check-bulk-import) | Harmony Agent | [harmony/check-bulk-import/agent.json](harmony/check-bulk-import/agent.json) | <mark>在 Harmony 平台加载 `agent.json`,需设置环境变量 `WPO_TOKEN`</mark> |
 
 ---
 
@@ -47,6 +48,10 @@
 3. 在 Copilot Chat 的 Agent 下拉中选择对应名称(见各助手的"启动方式")。
 
 注意:`zh-AngularDEveloper` 与 `Senior Angular Engineer + ...` 的 Agent 名称都是 `angularDeveloper`,同一仓库只启用其中一个。
+
+### Harmony Agent
+
+定义位于 [harmony/](harmony/),每个 Agent 一个目录,包含 `agent.json`(模型、沙箱、环境变量、默认参数)与 `system_prompt.md`(系统提示词)。在 Harmony 平台加载 `agent.json` 后使用;鉴权用的 `WPO_TOKEN` 需在运行环境中提前设置。
 
 ### 脚本调用
 
@@ -293,7 +298,28 @@ Copilot 的 `.agent.md` 文件位于 [copilot/](copilot/)。启动统一为:复�
 
 ---
 
-## 三、注意事项
+## 三、Harmony Agent
+
+### check-bulk-import
+
+- **定义文件**:[harmony/check-bulk-import/agent.json](harmony/check-bulk-import/agent.json)
+- **系统提示词**:[harmony/check-bulk-import/system_prompt.md](harmony/check-bulk-import/system_prompt.md)
+- **平台 / 模型**:`harmony.dev/v1`;`claude-sonnet-4-5`(anthropic-compatible,max_tokens 16384);沙箱 `http://localhost:2026/mcp`,禁用 `io` 工具块。
+- **用途**:检测 DFS 中 bulk-import 远程入口是否可用,必要时自动创建模块(不创建菜单)。
+- **检测流程**:
+  1. **第一步:资源已放置**(无需鉴权):`version.txt` 返回 200 且 trim 后恰好 8 个字符;`remoteEntry.js` 返回 200、非空、不是 HTML。任一失败即停止。
+  2. **第二步 B:`reg_app.json` 注册信息**(无需鉴权):`appId=dfs_pdm`、`entryName=bulk-import`,`childMfeList` 至少含一项 `appId=dfs_pdm`。
+  3. **第二步 A:模块非空**(route-configs,需鉴权):`modules` 非空且有模块的 `exposedModule` 严格等于 `BulkImportModule`。
+  4. **修复**:仅当第一步与 B 通过、A 的 modules 为空时,查重后经用户确认,`POST /modules` 创建模块(`wim bulk import`、Angular、route `/wim-bulk-import`),再取回 moduleId 并复测(最多修复 1 次)。
+- **环境变量**:`DFS_BASE`、`API_BASE`、`AUTH_ENV=WPO_TOKEN`(运行环境需提供 `WPO_TOKEN`,请求带 `Authorization: Bearer`)。
+- **安全规则**:创建模块前必须经 `confirm_before: ui_module_create` 向用户确认;`exposedModule` 固定为 `BulkImportModule`;不创建/修改菜单;绝不自动调用删除接口。
+- **输出**:固定两个分类(bulk-import 部署与注册信息 / wim-bulk-import 链接情况),每项 ✅/❌/⏸,末尾一行总判定。
+- **启动**:<mark>在 Harmony 平台加载 `harmony/check-bulk-import/agent.json`,确保 `WPO_TOKEN` 已设置后运行</mark>。
+- **注意**:`agent.json` 中 `system_prompt.file` 为 `agents/check-bulk-import/system_prompt.md`,是原 Harmony 项目内的相对路径;在本库中仅作归档,若要直接部署,需按目标项目的目录结构调整该路径。
+
+---
+
+## 四、注意事项
 
 - **同名冲突**:中文版与英文版 Angular 助手的 Agent 名称都是 `angularDeveloper`,同一仓库只启用其中一个。
 - **缺少 `.github/agents/`**:仓库中没有该目录,首次使用 Copilot Agent 前需要手动创建并复制文件。

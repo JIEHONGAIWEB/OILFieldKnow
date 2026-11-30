@@ -53,7 +53,7 @@
 
 ## 🤖 <mark>助手总览:说明与启动调用方式</mark>
 
-仓库内共 **17 个助手条目**,分布在三处:`.claude/agents/`(Claude Code 代理,10 个)、`agents/copilot/`(Copilot Agent,7 个文件,其中 `docs-analysis` 为规范参考、`angularDeveloper` 为未完成模板)、`agents/communication/`(沟通类规则源文件,7 个 + README)。`.claude/agents/` 中的沟通类代理与 `agents/communication/` 的规则保持一一对应,规则只维护一份(见 [agents/communication/README.md](agents/communication/README.md))。
+仓库内共 **18 个助手条目**,分布在四处:`.claude/agents/`(Claude Code 代理,10 个)、`agents/copilot/`(Copilot Agent,7 个文件,其中 `docs-analysis` 为规范参考、`angularDeveloper` 为未完成模板)、`agents/communication/`(沟通类规则源文件,7 个 + README)、`agents/harmony/`(Harmony Agent,1 个:`check-bulk-import`)。`.claude/agents/` 中的沟通类代理与 `agents/communication/` 的规则保持一一对应,规则只维护一份(见 [agents/communication/README.md](agents/communication/README.md))。
 
 **📘 详细文档:[agents/README.md](agents/README.md)**(每个助手的用途、规则、输入输出、定义文件与启动方式,可直接点击打开)
 
@@ -61,6 +61,7 @@
 
 - **Claude Code 代理**:<mark>在会话中输入 `请使用 <代理名> 代理:<输入内容>`,或 `<原话> <代理名>`</mark>。新增代理文件后需重启会话。
 - **Copilot Agent**:<mark>将 `.agent.md` 文件复制到仓库根目录的 `.github/agents/`,然后在 Copilot Chat 的 Agent 下拉中选择对应名称</mark>。(`.github/agents/` 当前仓库中不存在,需要手动创建。)
+- **Harmony Agent**:<mark>在 Harmony 平台加载 `agents/harmony/<名称>/agent.json`,并提前设置所需环境变量(如 `WPO_TOKEN`)</mark>。
 - **Git 分支同步脚本**:<mark>`.\workflow\development\git-branch-sync-assistant.ps1 -RepoPath "C:\path\to\your\repo"`</mark>(加 `-Push` 推送,加 `-CreateCommit` 生成提交。)
 
 #### Git 分支同步快速操作卡片
@@ -92,6 +93,12 @@
 | `doc-translator` | 中译英与要点提取 | <mark>`请使用 doc-translator 代理:<中文文档描述>`</mark> |
 | `daily-review` | 每日回顾 | <mark>`请使用 daily-review 代理:<今天的工作内容>`</mark>,或 <mark>`请使用 daily-review 代理回顾 daily-log/YYYY-MM-DD.md`</mark> |
 | `git-branch-sync` | Git 分支同步 | <mark>`请使用 git-branch-sync 代理:同步 <仓库路径>`(可加"并推送"/"提交并推送")</mark> |
+
+### Harmony Agent(`agents/harmony/`)
+
+| Agent | 中文含义 | 启动方式 |
+|---|---|---|
+| `check-bulk-import` | 检测 DFS bulk-import 远程入口是否可用,模块为空时自动创建 | <mark>Harmony 平台加载 `agents/harmony/check-bulk-import/agent.json`,需 `WPO_TOKEN`</mark> |
 
 ### Copilot Agent(`agents/copilot/`)
 
@@ -205,6 +212,7 @@
 | 位置 | 中文含义 | 内容 |
 |---|---|---|
 | `agents/copilot/` | Copilot Agent | Angular 开发 Agent(英文版 / 中文版)、需求分析 + 评审 Agent、文档讨论、文档分析、消息润色 |
+| `agents/harmony/` | Harmony Agent | `check-bulk-import`(检测 DFS bulk-import 远程入口并按需创建模块) |
 | `.claude/agents/` | Claude Code 代理 | 沟通类代理,以及 `doc-sync`(文档同步)、`doc-translator`(中译英与要点提取) |
 
 ---
@@ -251,6 +259,7 @@
 | 找可复用的做事流程 | `skill/`、`workflow/` |
 | 写提交、推送代码 | `skill/copilot/olivia-targeted-commit`、`pre-push-safety` |
 | 润色消息、写站会、写发布通知 | `agents/communication/` |
+| 检测 DFS bulk-import 入口是否可用 | `agents/harmony/check-bulk-import/` |
 | 写邮件、会议、催办话术 | `communication/` |
 
 ---

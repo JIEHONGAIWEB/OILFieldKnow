@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "project-memory/bulk-import-architecture.md",
+                "file": "requirement-ideas/2026-11-30-wpo-navigation-and-request-adaptation.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "bulk-import-architecture"
+              "title": "2026-11-30-wpo-navigation-and-request-adaptation"
             }
           }
         ],
@@ -219,8 +219,13 @@
   },
   "active": "3a74b9008df0606b",
   "lastOpenFiles": [
-    "analysis/2026-11-26-advanced-engineering-governance-course-analysis.md",
     "project-memory/bulk-import-architecture.md",
+    "agents/harmony/check-bulk-import/system_prompt.md",
+    "agents/harmony/check-bulk-import/agent.json",
+    "agents/harmony/check-bulk-import",
+    "agents/harmony",
+    "project-memory/long-term-maintenance-register.md",
+    "analysis/2026-11-26-advanced-engineering-governance-course-analysis.md",
     "analysis/2026-11-26-maintainability-cross-module-comparison-analysis.md",
     "analysis/2026-11-26-trend-analysis-developer-level-report-analysis.md",
     "analysis/2026-11-26-wpe-well-test-validation-overview-maintainability-assessment-analysis.md",
@@ -237,7 +242,6 @@
     "analysis/MAINTAINABILITY_CROSS_MODULE_COMPARISON_20261126.md",
     "analysis/README.md.tmp.30728.c97fb9c19d2f",
     "open-questions/2026-11-25-dspdm-agent-oil-rate-multiline-chart.md",
-    "project-memory/long-term-maintenance-register.md",
     "open-questions/2026-11-25-agent-ui-entry-answer-not-understandable.md",
     "DIRECTORY-INDEX.md",
     "project-memory/subsurface-studio-harmony-showcase.md",
@@ -245,7 +249,6 @@
     "analysis/2026-11-10-wpo-mcp-requirement-analysis.md",
     "analysis/2026-11-12-spe-insight-agent-capability-analysis.md",
     "analysis/2026-11-12-ui-automation-agent-steps-analysis.md",
-    "analysis/2026-11-23-lmk-well-0403-esp-flow-test-analysis.md",
-    "analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md"
+    "analysis/2026-11-23-lmk-well-0403-esp-flow-test-analysis.md"
   ]
 }

@@ -1,0 +1,69 @@
+{
+  "apiVersion": "harmony.dev/v1",
+  "name": "check-bulk-import",
+  "label": "check-bulk-import",
+  "description": "检测 DFS 中 bulk-import 远程入口是否可用：第一步确认 version.txt 与 remoteEntry.js 已部署；第二步确认可被链接（route-configs 的 modules 非空，且 reg_app.json 的 childMfeList 含 appId=dfs_pdm）；modules 为空时自动通过 solutionmanager API 创建模块（不创建菜单），然后重新检测。",
+  "model": {
+    "api_type": "anthropic-compatible",
+    "endpoint": {
+      "url": "/anthropic"
+    },
+    "name": "claude-sonnet-4-5",
+    "max_tokens": 16384
+  },
+  "system_prompt": {
+    "file": "agents/check-bulk-import/system_prompt.md"
+  },
+  "sandbox": {
+    "endpoint": {
+      "url": "http://localhost:2026/mcp"
+    },
+    "tools": {
+      "blocks": [
+        "io"
+      ]
+    }
+  },
+  "mcp_servers": [],
+  "env": {
+    "DFS_BASE": "https://dfs-ng20.tiger.dazlmkengdev02.ienergycloud.solutions",
+    "API_BASE": "https://tiger.dazlmkengdev02.ienergycloud.solutions/services/solutionmanager/msp",
+    "AUTH_ENV": "WPO_TOKEN"
+  },
+  "defaults": {
+    "appId": "dfs_pdm",
+    "entryName": "bulk-import",
+    "entryId": "bulk-import.appshost.dfs",
+    "moduleTechnology": "Angular",
+    "exposedType": "NgModule",
+    "moduleName": "wim bulk import",
+    "exposedModule": "BulkImportModule",
+    "exposedModuleLocked": true,
+    "route": "/wim-bulk-import",
+    "secondaryRouteList": [],
+    "remoteEntry": "/bulk-import.appshost.dfs/apps/bulk-import/remoteEntry.js",
+    "resourceChecks": {
+      "base": "{DFS_BASE}/api/router/bulk-import.appshost.dfs/apps/bulk-import",
+      "remoteEntryJs": "{base}/remoteEntry.js",
+      "authRequired": false
+    },
+    "regAppCheck": {
+      "url": "{DFS_BASE}/api/router/bulk-import.appshost.dfs/apps/bulk-import/reg_app.json",
+      "expect": {
+        "appId": "dfs_pdm",
+        "entryName": "bulk-import",
+        "childMfeListContainsAppId": "dfs_pdm"
+      },
+      "authRequired": false
+    },
+    "versionCheck": {
+      "url": "{DFS_BASE}/api/router/bulk-import.appshost.dfs/apps/bulk-import/version.txt",
+      "derivedFrom": "remoteEntry 把末尾 remoteEntry.js 换成 version.txt,前面加 {DFS_BASE}/api/router",
+      "successWhen": "HTTP 200 且响应体 trim 后恰好 8 个字符(如 88c42f0c)",
+      "authRequired": false
+    }
+  },
+  "confirm_before": [
+    "ui_module_create"
+  ]
+}
