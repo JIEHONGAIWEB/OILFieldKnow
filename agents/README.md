@@ -27,6 +27,7 @@
 | [docs-analysis](#docs-analysis) | 文档目录规范 | [docs-analysis.agent.md](copilot/docs-analysis.agent.md) | 不可直接调用,作为规范参考 |
 | [angularDeveloper 模板](#angulardeveloper-模板) | Copilot Agent 模板 | [angularDeveloper.agent.md](copilot/angularDeveloper.agent.md) | 未完成,暂无启动方式 |
 | [check-bulk-import](#check-bulk-import) | Harmony Agent | [harmony/check-bulk-import/agent.json](harmony/check-bulk-import/agent.json) | <mark>在 Harmony 平台加载 `agent.json`,需设置环境变量 `WPO_TOKEN`</mark> |
+| [check-wpo](#check-wpo) | Harmony Agent | [harmony/check-wpo/agent.json](harmony/check-wpo/agent.json) | <mark>在 Harmony 平台加载 `agent.json`,需设置环境变量 `WPO_TOKEN`</mark> |
 
 ---
 
@@ -316,6 +317,24 @@ Copilot 的 `.agent.md` 文件位于 [copilot/](copilot/)。启动统一为:复�
 - **输出**:固定两个分类(bulk-import 部署与注册信息 / wim-bulk-import 链接情况),每项 ✅/❌/⏸,末尾一行总判定。
 - **启动**:<mark>在 Harmony 平台加载 `harmony/check-bulk-import/agent.json`,确保 `WPO_TOKEN` 已设置后运行</mark>。
 - **注意**:`agent.json` 中 `system_prompt.file` 为 `agents/check-bulk-import/system_prompt.md`,是原 Harmony 项目内的相对路径;在本库中仅作归档,若要直接部署,需按目标项目的目录结构调整该路径。
+
+---
+
+### check-wpo
+
+- **定义文件**:[harmony/check-wpo/agent.json](harmony/check-wpo/agent.json)
+- **系统提示词**:[harmony/check-wpo/system_prompt.md](harmony/check-wpo/system_prompt.md)
+- **平台 / 模型**:同 check-bulk-import(`harmony.dev/v1`;`claude-sonnet-4-5`;沙箱 `http://localhost:2026/mcp`)。
+- **用途**:仿照 check-bulk-import,检测 DFS 中 **wpo-app**(`appId=dfs_wpo`)远程入口是否可用。**只读检测,没有自动创建模块的步骤**,不通过时只报告,由用户处理。
+- **检测流程**:
+  1. **第一步:资源已放置**(无需鉴权):`version.txt` 返回 200 且 trim 后恰好 8 个字符;`remoteEntry.js` 返回 200、非空、不是 HTML。任一失败即停止。
+  2. **第二步 B:`reg_app.json`**(无需鉴权):`appId=dfs_wpo`、`entryName=wpo-app`;`routeMapList` 应含 6 个 router(缺 `wpo/wpoService` 判失败,其余仅警告);`childMfeList` 为空是正常的。
+  3. **第二步 A:暴露模块**(route-configs,需鉴权):`modules` 非空且有模块的 `exposedModule` 严格等于 `WsoModule`。
+- **与 check-bulk-import 的差异**:appId 为 `dfs_wpo`;暴露模块是 `WsoModule`;无修复/创建流程,因此没有 `confirm_before`,也不需要 `API_BASE`。
+- **已验证**:`entryId=wpo-app.appshost.dfs`,`version.txt` 在 tiger 环境返回 200(8 字符版本号)。
+- **环境变量**:`DFS_BASE`、`AUTH_ENV=WPO_TOKEN`(route-configs 带 `Authorization: Bearer`)。
+- **输出**:固定两个分类(wpo-app 部署与注册信息 / 链接情况),每项 ✅/❌/⏸,末尾一行总判定。
+- **注意**:`system_prompt.file` 为 `agents/check-wpo/system_prompt.md`,是原项目相对路径,部署时按目标项目结构调整。
 
 ---
 

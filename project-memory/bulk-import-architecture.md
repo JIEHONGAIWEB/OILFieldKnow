@@ -11,7 +11,7 @@
 - Angular 20 + Webpack Module Federation 的 **remote**,生产环境由宿主 `appshost` 在运行时加载。
 - 暴露两个 remote 模块:`BulkImportModule`、`DemoModule`;`libs/grid` 为共享 grid 库,不暴露。
 - 部署名是 `bulk-import`(`MFE_NAME` / `entryName`),Angular 工程名 `sample-solution` 是模板遗留。
-- **待确认:** `childMfeList` 运行时到底应来自 `reg_app.json` 还是 `environment` 的 `MFE_APP_CONFIG`(当前代码用后者,注释写的是前者)。
+- **更新(2026-11-30):** `childMfeList` 现已优先从远程 `reg_app.json` 读取,`MFE_APP_CONFIG` 仅作兜底,解析逻辑移至 `MfeInfoService`。详见 [bulk-import-load-child-mfe-list.md](bulk-import-load-child-mfe-list.md) 与 [bulk-import-pdm-resource-loading.md](bulk-import-pdm-resource-loading.md)。下文「Child MFE 信息获取链路」为旧实现(2026-11-26 版本),仅作历史参考。
 - **已知问题:** `@nextgengraphics/webviz-3d` 等 `-canary.*` 依赖会因 Artifactory 保留策略 404,导致冷缓存 `npm ci` 失败。
 
 ---
@@ -48,7 +48,9 @@ Federation 构建。它在生产环境中不是独立运行，而是作为 remot
 `app-routing.module.ts` 也展示了反向能力：该应用可通过 `loadRemoteModule`
 直接加载*其他*联邦 remote（见 `tdemo` 路由），不依赖宿主转发。
 
-## Child MFE 信息获取链路（bulk-import）
+## Child MFE 信息获取链路（bulk-import,旧实现,已被取代）
+
+> ⚠️ 本节描述的是 `ApiService.getChildMfeInfo$()` 的旧实现。最新逻辑见 [bulk-import-load-child-mfe-list.md](bulk-import-load-child-mfe-list.md)。
 
 本节说明 **bulk-import** 如何解析 child MFE 信息（`mfeId`/`mfeName`），以及后续如何消费。
 

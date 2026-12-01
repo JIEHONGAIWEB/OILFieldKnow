@@ -3,3 +3,6 @@
 
 # Local credentials (never commit)
 project-memory/credentials.local.md
+agents/env.txt
+env.txt
+*.local.md

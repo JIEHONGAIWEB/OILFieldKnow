@@ -29,3 +29,6 @@ Active routes (each lazy-loads a feature lib via `loadChildren`):
   protected feature routes.
 - **Module Federation**: remote modules can be loaded via `loadRemoteModule`
   (`@angular-architects/module-federation`).
+
+## Related docs
+- [bulk-import-mfe-loading.md](bulk-import-mfe-loading.md) — WIM 宿主如何通过 `MfeConfigService` 请求 `reg_app.json` / `route-configs` 并用 `loadRemoteModule` 加载 bulk-import 远程模块(含已知问题)。

@@ -27,6 +27,10 @@
 - [project-memory/dfs-dojo-armour-overview.md](project-memory/dfs-dojo-armour-overview.md):DFS Dojo Armour 项目介绍与能力地图(AI 操作画布的参考实现,对照 WPO Agent 想法)
 - [project-memory/system-whole-person-react-app-overview.md](project-memory/system-whole-person-react-app-overview.md):corePracticePerson / react-app 项目介绍与文档集成(工作台、AI-first 规则、LangGraph 流水线)
 - [project-memory/bulk-import-architecture.md](project-memory/bulk-import-architecture.md):bulk-import 微前端架构说明(Module Federation remote、child MFE 信息链路、NgRx 数据流、已知问题)
+  - [project-memory/bulk-import-load-child-mfe-list.md](project-memory/bulk-import-load-child-mfe-list.md):bulk-import 子 MFE(PDM)解析逻辑与三级兜底
+  - [project-memory/bulk-import-pdm-resource-loading.md](project-memory/bulk-import-pdm-resource-loading.md):bulk-import 加载 PDM 配置与资源流程
+- [project-memory/config-manager-mcp-overview.md](project-memory/config-manager-mcp-overview.md):Config Manager MCP 结构化速览
+- [project-memory/config-manager-mcp-architecture-zh.md](project-memory/config-manager-mcp-architecture-zh.md):Config Manager MCP 详细文档(6 个业务工具、鉴权安全、DSIS 应用复制;[英文版](project-memory/config-manager-mcp-architecture.md))
   - 维护长久-知识图谱:JIEHONGAIWEB/OILFieldKnow
   - 维护长久-项目建设:JIEHONGAIWEB/corePracticePerson
   - 个人知识库:JIEHONGAIWEB/NewsKnowAll(本地 personal-konw)
@@ -53,7 +57,7 @@
 
 ## 🤖 <mark>助手总览:说明与启动调用方式</mark>
 
-仓库内共 **18 个助手条目**,分布在四处:`.claude/agents/`(Claude Code 代理,10 个)、`agents/copilot/`(Copilot Agent,7 个文件,其中 `docs-analysis` 为规范参考、`angularDeveloper` 为未完成模板)、`agents/communication/`(沟通类规则源文件,7 个 + README)、`agents/harmony/`(Harmony Agent,1 个:`check-bulk-import`)。`.claude/agents/` 中的沟通类代理与 `agents/communication/` 的规则保持一一对应,规则只维护一份(见 [agents/communication/README.md](agents/communication/README.md))。
+仓库内共 **19 个助手条目**,分布在四处:`.claude/agents/`(Claude Code 代理,10 个)、`agents/copilot/`(Copilot Agent,7 个文件,其中 `docs-analysis` 为规范参考、`angularDeveloper` 为未完成模板)、`agents/communication/`(沟通类规则源文件,7 个 + README)、`agents/harmony/`(Harmony Agent,2 个:`check-bulk-import`、`check-wpo`)。`.claude/agents/` 中的沟通类代理与 `agents/communication/` 的规则保持一一对应,规则只维护一份(见 [agents/communication/README.md](agents/communication/README.md))。
 
 **📘 详细文档:[agents/README.md](agents/README.md)**(每个助手的用途、规则、输入输出、定义文件与启动方式,可直接点击打开)
 
@@ -99,6 +103,7 @@
 | Agent | 中文含义 | 启动方式 |
 |---|---|---|
 | `check-bulk-import` | 检测 DFS bulk-import 远程入口是否可用,模块为空时自动创建 | <mark>Harmony 平台加载 `agents/harmony/check-bulk-import/agent.json`,需 `WPO_TOKEN`</mark> |
+| `check-wpo` | 检测 DFS wpo-app 远程入口是否可用(只读,检查 WsoModule) | <mark>Harmony 平台加载 `agents/harmony/check-wpo/agent.json`,需 `WPO_TOKEN`</mark> |
 
 ### Copilot Agent(`agents/copilot/`)
 
@@ -212,7 +217,7 @@
 | 位置 | 中文含义 | 内容 |
 |---|---|---|
 | `agents/copilot/` | Copilot Agent | Angular 开发 Agent(英文版 / 中文版)、需求分析 + 评审 Agent、文档讨论、文档分析、消息润色 |
-| `agents/harmony/` | Harmony Agent | `check-bulk-import`(检测 DFS bulk-import 远程入口并按需创建模块) |
+| `agents/harmony/` | Harmony Agent | `check-bulk-import`(检测 DFS bulk-import 远程入口并按需创建模块)、`check-wpo`(检测 wpo-app 远程入口) |
 | `.claude/agents/` | Claude Code 代理 | 沟通类代理,以及 `doc-sync`(文档同步)、`doc-translator`(中译英与要点提取) |
 
 ---
@@ -260,6 +265,7 @@
 | 写提交、推送代码 | `skill/copilot/olivia-targeted-commit`、`pre-push-safety` |
 | 润色消息、写站会、写发布通知 | `agents/communication/` |
 | 检测 DFS bulk-import 入口是否可用 | `agents/harmony/check-bulk-import/` |
+| 检测 DFS wpo-app 入口是否可用 | `agents/harmony/check-wpo/` |
 | 写邮件、会议、催办话术 | `communication/` |
 
 ---
