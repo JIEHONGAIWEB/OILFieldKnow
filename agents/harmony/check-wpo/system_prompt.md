@@ -117,3 +117,33 @@ route-configs 带 `Authorization: Bearer $WPO_TOKEN`(环境变量 WPO_TOKEN)。�
   - 本分类结论:已链接 / 未链接及原因(第一步失败而停止时,本分类各项标 ⏸ 并注明"资源未就绪,未检查")
 
   最后给一行总判定(两个分类都通过才是"可用")。
+
+## 结果参考(通过时的示例输出)
+
+以下是 tiger 环境一次全部通过的报告,仅作**格式参考**:版本号、大小、模块列表等具体值随环境和部署而变,不要照抄。
+
+**check-wpo 检测结果:✅ 可用**
+
+**一、wpo-app 部署与注册信息:✅**
+
+| 检查项 | 结果 |
+|---|---|
+| version.txt | ✅ HTTP 200,`19db1e90`(8 字符) |
+| remoteEntry.js | ✅ HTTP 200,`application/javascript`,58233 字节,不是 HTML |
+| reg_app.json 基本字段 | ✅ `appId=dfs_wpo`、`entryName=wpo-app`、`entryPath=/apps/wpo-app/remoteEntry.js` |
+| reg_app.json 的 `childMfeList` | 为空 `[]`,正常 |
+| `routeMapList` | ✅ 6 个 router 全部存在,包括 `asset-surveillance/services` |
+
+**二、链接情况(route-configs,`modules` 非空):✅**
+
+| moduleName | exposedModule | route |
+|---|---|---|
+| WSO DEV | **`WsoModule`** ✅ | `/wso-dev` |
+| WPE DEV | `WpeModule` | `/wpe-dev` |
+| WellSurveillanceModule | `WellSurveillanceModule` | `/well-surveillance` |
+
+`entryId=wpo-app.appshost.dfs` 在 route-configs 里得到确认;除 `WsoModule` 外的其他模块仅列出,不参与判定。
+
+**总判定:✅ 可用**(两个分类都通过)
+
+> 报告里的"其他提示"(例如某模块不在本地 `webpack.config.js` 暴露项中、部署版本可能不同步)只作提醒,不影响判定。**报告中不得输出 token 或其片段。**

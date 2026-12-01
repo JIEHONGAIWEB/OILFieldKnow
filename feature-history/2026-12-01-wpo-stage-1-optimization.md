@@ -69,6 +69,21 @@
 - 提交经 lint-staged(eslint / prettier)通过。
 - 原文未提到端到端或单元测试结果。
 
+## 同步说明(给同事)
+
+> 面向:WPO 前端 / 测试同事。三项均已完成,可以按下面的影响范围和自测点确认。
+
+| 事项 | 影响范围 | 你需要注意 / 可以自测 |
+|---|---|---|
+| 日期跳转与数据刷新 | Well Analysis(WSO)页面按跳转日期查询 | 从 Overview 带日期跳转:有效日期应按该日期查询;无效日期应回退到可用日期,再改选有效日期后页面数据应与所选日期一致 |
+| Local / Dev 跳转适配 | `DfsUtilService.getModuleRoute()`,即 `QuickNavigation` 及各页面的模块跳转 | 调用方无需改动;Local 模式跳转到 Dev 应可用,生产与非生产行为按 `environment.production` 区分 |
+| 后端路由配置抽象 | `src/reg_app.json` 的 `routeMapList` | 新增 `asset-surveillance/services` → `services/assetsurv-service`;部署后 asset-surv 请求走显式映射 |
+
+- **关联提交**:`ee8f9d0`、`1b550f2`(跳转路由),`a362cb7`(reg_app 映射)。
+- **已完成的验证**:`dfs-util.service.ts` 通过 ESLint;`reg_app.json` 通过 JSON 语法校验;提交经 lint-staged 通过。
+- **未包含**:原汇报未提到端到端或单元测试结果,上面的"自测"是建议的验证点,不是已完成的测试。
+- **部署确认**:`reg_app.json` 的新映射需随新版本部署后才生效。可用 `check-wpo`(见 [agents/harmony/check-wpo](../agents/harmony/check-wpo/))检查部署包里 `routeMapList` 是否含 `asset-surveillance/services`。
+
 ## What changed since
 
-- 2026-12-01:初版收录。
+- 2026-12-01:初版收录;补充面向同事的同步说明。
