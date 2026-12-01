@@ -34,6 +34,7 @@
   - 维护长久-知识图谱:JIEHONGAIWEB/OILFieldKnow
   - 维护长久-项目建设:JIEHONGAIWEB/corePracticePerson
   - 个人知识库:JIEHONGAIWEB/NewsKnowAll(本地 personal-konw)
+  - Agent 编排:JIEHONGAIWEB/olivia-agents-workflow(本地 agent-workflow-2,Relay 控制台)
   - 请假系统:文档为 SharePoint Excel,地址见台账
   - 自动化测试:JIEHONGAIWEB/AutoUITest
   - 维护长久-长期目标:文档化、标准化、可追踪化,含每周/双周/每月维护节奏
@@ -104,6 +105,8 @@
 |---|---|---|
 | `check-bulk-import` | 检测 DFS bulk-import 远程入口是否可用,模块为空时自动创建 | <mark>Harmony 平台加载 `agents/harmony/check-bulk-import/agent.json`,需 `WPO_TOKEN`</mark> |
 | `check-wpo` | 检测 DFS wpo-app 远程入口是否可用(只读,检查 WsoModule) | <mark>Harmony 平台加载 `agents/harmony/check-wpo/agent.json`,需 `WPO_TOKEN`</mark> |
+
+另有 check 工作流文档(Relay 一键 Run,可勾选检查项并生成报告):`agents/harmony/REQ-20261201-agent-workflow-run-button.md`(需求)、`PLAN-…`(方案)、`IMPL-…`(实现说明)。详见 [agents/README.md](agents/README.md)。
 
 ### Copilot Agent(`agents/copilot/`)
 
@@ -266,6 +269,7 @@
 | 润色消息、写站会、写发布通知 | `agents/communication/` |
 | 检测 DFS bulk-import 入口是否可用 | `agents/harmony/check-bulk-import/` |
 | 检测 DFS wpo-app 入口是否可用 | `agents/harmony/check-wpo/` |
+| 一键执行 check 并生成报告(Relay 工作流) | `agents/harmony/IMPL-20261201-agent-workflow-run-button.md` |
 | 写邮件、会议、催办话术 | `communication/` |
 
 ---
