@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "project-memory/bulk-import/bulk-import-architecture.md",
-                "mode": "source",
+                "file": "requirement-ideas/wpo-prodoptimization-mcp-opportunity.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "bulk-import-architecture"
+              "title": "wpo-prodoptimization-mcp-opportunity"
             }
           }
         ]
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "project-memory/bulk-import/bulk-import-architecture.md",
+                "file": "requirement-ideas/wpo-prodoptimization-mcp-opportunity.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,10 +190,18 @@
   },
   "active": "42b54de2656e1bf4",
   "lastOpenFiles": [
+    "project-memory/config-manager-mcp/config-manager-mcp-new-application-flow.md",
+    "project-memory/config-manager-mcp/config-manager-mcp-overview.md",
     "project-memory/dspdm/dspdm-services-analysis.md",
-    "requirement-ideas/wpo-prodoptimization-mcp-opportunity.md",
-    "project-memory/dspdm/dspdm-mcp-analysis.md",
     "project-memory/dspdm/dspdm-repositories-framework.md",
+    "project-memory/dspdm/dspdm-mcp-analysis.md",
+    "business-model/domains/wpe-wso-surveillance.md",
+    "agents/harmony/IMPL-20261201-agent-workflow-run-button.md",
+    "agents/harmony/PLAN-20261201-agent-workflow-run-button.md",
+    "agents/README.md",
+    "project-memory/architecture-memory.md",
+    "project-memory/bulk-import/bulk-import-architecture.md",
+    "requirement-ideas/wpo-prodoptimization-mcp-opportunity.md",
     "project-memory/long-term-maintenance-register.md",
     "project-memory/dfs-harmony/subsurface-studio-harmony-showcase.md",
     "project-memory/dfs-harmony/dfs-ai-assistant-overview.md",
@@ -202,13 +210,10 @@
     "project-memory/dspdm/sedXUzrRl",
     "project-memory/sedAQ1l4K",
     "project-memory/dfs-harmony",
-    "project-memory/bulk-import/bulk-import-architecture.md",
     "project-memory/bulk-import/bulk-import-pdm-resource-loading.md",
     "project-memory/dspdm-services-analysis.md",
     "project-memory/dspdm-services-analysis.md.tmp.30152.c301a3053894",
     "project-memory/bulk-import/wim-bulk-import-mfe-loading.md",
-    "project-memory/config-manager-mcp/config-manager-mcp-new-application-flow.md",
-    "project-memory/config-manager-mcp/config-manager-mcp-overview.md",
     "project-memory/core-practice-person/system-whole-person-react-app-overview.md",
     "project-memory/config-manager-mcp-new-application-flow.md",
     "project-memory/core-practice-person",
@@ -220,11 +225,6 @@
     "project-memory/dfs-ai-assistant/dfs-ai-assistant-overview.md",
     "project-memory/dfs-ai-assistant",
     "project-memory/config-manager-mcp/config-manager-mcp-architecture.md",
-    "project-memory/config-manager-mcp/config-manager-mcp-architecture-zh.md",
-    "project-memory/config-manager-mcp",
-    "project-memory/config-manager-mcp-overview.md",
-    "project-memory/dspdm-repositories-framework.md",
-    "project-memory/dfs-dojo-armour-overview.md",
-    "project-memory/system-whole-person-react-app-overview.md"
+    "project-memory/config-manager-mcp"
   ]
 }
