@@ -1,7 +1,7 @@
 # bulk-import:架构说明(Angular 20 微前端)
 
 **来源:** `EEE-WPO/bulk-import/bulk-import/docs/ARCHITECTURE.zh-CN.md`(2026-11-26 收录;内容以该仓库文档为准,后续版本以仓库为准)
-**类型:** 项目架构参考(与 WPO 同属 Module Federation 微前端体系,可对照 [ADR-0001 Module Federation Remote](../architecture-decision/0001-module-federation-remote.md))
+**类型:** 项目架构参考(与 WPO 同属 Module Federation 微前端体系,可对照 [ADR-0001 Module Federation Remote](../../architecture-decision/0001-module-federation-remote.md))
 **GitLab:** `ds365ai/DFSDEV/base/src/com.hal.dfs.frontend/mfe-apps/bulk-import`
 
 > 以下为原文整理。原文中指向仓库内文件的相对链接(如 `../src/reg_app.json`)在本站不可用,已改为路径文本。Mermaid 图以代码块保留。

@@ -24,13 +24,14 @@
 需要查"维护哪些项目、仓库/文档地址在哪、长期目标是什么"时,看:
 
 - [project-memory/long-term-maintenance-register.md](project-memory/long-term-maintenance-register.md):长期维护项目与文档地址台账
-- [project-memory/dfs-dojo-armour-overview.md](project-memory/dfs-dojo-armour-overview.md):DFS Dojo Armour 项目介绍与能力地图(AI 操作画布的参考实现,对照 WPO Agent 想法)
-- [project-memory/system-whole-person-react-app-overview.md](project-memory/system-whole-person-react-app-overview.md):corePracticePerson / react-app 项目介绍与文档集成(工作台、AI-first 规则、LangGraph 流水线)
-- [project-memory/bulk-import-architecture.md](project-memory/bulk-import-architecture.md):bulk-import 微前端架构说明(Module Federation remote、child MFE 信息链路、NgRx 数据流、已知问题)
-  - [project-memory/bulk-import-load-child-mfe-list.md](project-memory/bulk-import-load-child-mfe-list.md):bulk-import 子 MFE(PDM)解析逻辑与三级兜底
-  - [project-memory/bulk-import-pdm-resource-loading.md](project-memory/bulk-import-pdm-resource-loading.md):bulk-import 加载 PDM 配置与资源流程
-- [project-memory/config-manager-mcp-overview.md](project-memory/config-manager-mcp-overview.md):Config Manager MCP 结构化速览
-- [project-memory/config-manager-mcp-architecture-zh.md](project-memory/config-manager-mcp-architecture-zh.md):Config Manager MCP 详细文档(6 个业务工具、鉴权安全、DSIS 应用复制;[英文版](project-memory/config-manager-mcp-architecture.md))
+- [project-memory/dfs-harmony/dfs-dojo-armour-overview.md](project-memory/dfs-harmony/dfs-dojo-armour-overview.md):DFS Dojo Armour 项目介绍与能力地图(AI 操作画布的参考实现,对照 WPO Agent 想法)
+- [project-memory/core-practice-person/system-whole-person-react-app-overview.md](project-memory/core-practice-person/system-whole-person-react-app-overview.md):corePracticePerson / react-app 项目介绍与文档集成(工作台、AI-first 规则、LangGraph 流水线)
+- [project-memory/bulk-import/bulk-import-architecture.md](project-memory/bulk-import/bulk-import-architecture.md):bulk-import 微前端架构说明(Module Federation remote、child MFE 信息链路、NgRx 数据流、已知问题)
+  - [project-memory/bulk-import/bulk-import-load-child-mfe-list.md](project-memory/bulk-import/bulk-import-load-child-mfe-list.md):bulk-import 子 MFE(PDM)解析逻辑与三级兜底
+  - [project-memory/bulk-import/bulk-import-pdm-resource-loading.md](project-memory/bulk-import/bulk-import-pdm-resource-loading.md):bulk-import 加载 PDM 配置与资源流程
+  - [project-memory/bulk-import/wim-bulk-import-mfe-loading.md](project-memory/bulk-import/wim-bulk-import-mfe-loading.md):WIM(dswim-spa)宿主加载 bulk-import 远程模块流程与已知问题
+- [project-memory/config-manager-mcp/config-manager-mcp-overview.md](project-memory/config-manager-mcp/config-manager-mcp-overview.md):Config Manager MCP 结构化速览
+- [project-memory/config-manager-mcp/config-manager-mcp-architecture-zh.md](project-memory/config-manager-mcp/config-manager-mcp-architecture-zh.md):Config Manager MCP 详细文档(6 个业务工具、鉴权安全、DSIS 应用复制;[英文版](project-memory/config-manager-mcp/config-manager-mcp-architecture.md))
   - 维护长久-知识图谱:JIEHONGAIWEB/OILFieldKnow
   - 维护长久-项目建设:JIEHONGAIWEB/corePracticePerson
   - 个人知识库:JIEHONGAIWEB/NewsKnowAll(本地 personal-konw)

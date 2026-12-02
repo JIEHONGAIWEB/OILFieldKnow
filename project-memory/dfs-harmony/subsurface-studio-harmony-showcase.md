@@ -6,8 +6,8 @@
 
 > Related: [DFS AI Assistant 项目说明](dfs-ai-assistant-overview.md)、
 > [DFS Dojo Armour 项目介绍](dfs-dojo-armour-overview.md)、
-> [UI 自动执行 + Agent Steps 分析](../analysis/2026-11-12-ui-automation-agent-steps-analysis.md)、
-> [dspdm-mcp](../api/mcp/dspdm-mcp.md)、[wim-mcp](../api/mcp/wim-mcp.md)。
+> [UI 自动执行 + Agent Steps 分析](../../analysis/2026-11-12-ui-automation-agent-steps-analysis.md)、
+> [dspdm-mcp](../../api/mcp/dspdm-mcp.md)、[wim-mcp](../../api/mcp/wim-mcp.md)。
 
 ## 1. 一句话
 
@@ -142,13 +142,13 @@ docs/                         实现说明和现场演示脚本
 
 | 本项目的做法 | 对应的已有分析 | 意义 |
 | --- | --- | --- |
-| **视图借工具给 Agent**(选井、缩放、高亮) | [UI 自动执行分析](../analysis/2026-11-12-ui-automation-agent-steps-analysis.md) 的方案 A:应用内语义动作 | 这是同一思路的**已有实现**:前端把动作登记给 Agent,聊天驱动屏幕。Model Management / Scheduler 可以按同样方式借出"打开创建任务、预填触发设置"之类的工具 |
+| **视图借工具给 Agent**(选井、缩放、高亮) | [UI 自动执行分析](../../analysis/2026-11-12-ui-automation-agent-steps-analysis.md) 的方案 A:应用内语义动作 | 这是同一思路的**已有实现**:前端把动作登记给 Agent,聊天驱动屏幕。Model Management / Scheduler 可以按同样方式借出"打开创建任务、预填触发设置"之类的工具 |
 | **视图发起 API 写入,启动工作流并流式显示** | 同上,"确认后提交"与结果跟踪 | 写入需要在安装时被授予("grants API writes"),说明写权限有显式授权这一层 |
-| **聊天里画组件**(log-plot、volumetrics-card 等) | [Agent-Native 分析](../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md) 的 VizSpec、组件注册表 | 组件 = `component.json` schema + React 卡片,与"Agent 选画什么,前端决定怎么画"一致 |
+| **聊天里画组件**(log-plot、volumetrics-card 等) | [Agent-Native 分析](../../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md) 的 VizSpec、组件注册表 | 组件 = `component.json` schema + React 卡片,与"Agent 选画什么,前端决定怎么画"一致 |
 | **`backend_get`:数据太大时由组件自己读取,不经过模型** | Agent-Native 的"Agent 引用数据而不是复述数据" | 同一个原则:避免模型抄错数 |
-| **MCP 与 REST 两张脸** | [dspdm-mcp](../api/mcp/dspdm-mcp.md)、[wim-mcp](../api/mcp/wim-mcp.md) | 数据服务一份数据,Agent 走 MCP,界面走 REST |
+| **MCP 与 REST 两张脸** | [dspdm-mcp](../../api/mcp/dspdm-mcp.md)、[wim-mcp](../../api/mcp/wim-mcp.md) | 数据服务一份数据,Agent 走 MCP,界面走 REST |
 | **多 Agent 团队 + 子代理 + 审批 + 护栏 + 引用 + rubric** | Agent-Native 的流程沉淀与评估 | 示例里有可参照的实现点 |
-| **工作流画布 + 代码工作流 + 无界面技能库** | [Scheduler 教程](../frontend/dfs-workflow-scheduler-tutorial.md) 的工作流概念 | Harmony 的"工作流"是另一套机制,不要和 DFS Workflow Scheduler 混为一谈(见下) |
+| **工作流画布 + 代码工作流 + 无界面技能库** | [Scheduler 教程](../../frontend/dfs-workflow-scheduler-tutorial.md) 的工作流概念 | Harmony 的"工作流"是另一套机制,不要和 DFS Workflow Scheduler 混为一谈(见下) |
 
 ### 10.3 与 WPO 场景的映射(推断)
 
@@ -156,7 +156,7 @@ docs/                         实现说明和现场演示脚本
 | --- | --- |
 | Well Screening 工作流 | 批量井筛选,例如试井校验或异常井筛选 |
 | Volumetrics Report | 周期性报告类工作流 |
-| petrophysicist / reservoir-engineer / production-engineer | WPO 里的试井、模型校准、监控优化等角色型 Agent(对应 [WPO 核心工作流链路](../business-model/workflows/wpo-core-workflow-chain.md)) |
+| petrophysicist / reservoir-engineer / production-engineer | WPO 里的试井、模型校准、监控优化等角色型 Agent(对应 [WPO 核心工作流链路](../../business-model/workflows/wpo-core-workflow-chain.md)) |
 | 聊天里画图并在视图里高亮 | 在 WSO / Model Management 里让聊天驱动筛选与选井 |
 | 合成数据服务(Aurora) | 开发期用合成数据,避免依赖真实环境 |
 

@@ -5,9 +5,9 @@
 **GitLab:** `ds365ai/DFSDEV/apps/06-dfs-dojo/dfs-dojo-armour`(镜像:`.../dfs-dojo-armour/app`、`/web`)
 **关联仓库:** `dfs-dojo-widget-library`(组件库)、`dfs-dojo-nextgen-testing`(测试与模拟器)
 
-> Related: [WPO Agent-Native 机会分析](../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md)、
-> [WPO 引入 MCP](../analysis/2026-11-10-wpo-mcp-requirement-analysis.md)、
-> [ADR-0002 数据驱动图表分层](../architecture-decision/0002-data-driven-chart-layering.md)。
+> Related: [WPO Agent-Native 机会分析](../../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md)、
+> [WPO 引入 MCP](../../analysis/2026-11-10-wpo-mcp-requirement-analysis.md)、
+> [ADR-0002 数据驱动图表分层](../../architecture-decision/0002-data-driven-chart-layering.md)。
 
 ## 1. 一句话
 
@@ -49,7 +49,7 @@ Arps 递减预测(P10/P50/P90)、GOR/含水率/BS&W/60°F 体积公式、ISA-101
 
 ## 2. 为什么对我们重要
 
-它已经把 [WPO Agent-Native 分析](../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md) 里讨论的几个想法**做成了现实的产品形态**,可以作为参考实现:
+它已经把 [WPO Agent-Native 分析](../../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md) 里讨论的几个想法**做成了现实的产品形态**,可以作为参考实现:
 
 | 我们分析中的想法 | Dojo Armour 中的对应 |
 | --- | --- |
@@ -228,7 +228,7 @@ Arps 递减预测(P10/P50/P90)、GOR/含水率/BS&W/60°F 体积公式、ISA-101
 
 1. 补一个 **WPO 数据源**(Web API 连接器或 MCP),先让 Dojo 读到 WSO 数据。
 2. 补 **WPO 特有组件**:IPR、Pump、Gas Lift、Dynacard、梯度图。
-3. 让 AI 把成功的分析对话**提炼成带 `{well}` 的模板**,并叠加[分析 5.5](../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md) 的泛化测试。
+3. 让 AI 把成功的分析对话**提炼成带 `{well}` 的模板**,并叠加[分析 5.5](../../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md) 的泛化测试。
 4. 给 AI 搭的页面建**评估集**:选对图了吗、数对吗、口径带上了吗。
 
 ## 9. 待确认
@@ -244,4 +244,4 @@ Arps 递减预测(P10/P50/P90)、GOR/含水率/BS&W/60°F 体积公式、ISA-101
 - 项目 README 与 `docs/roadmap.md`、`docs/step-2…5-plan.md`
 - 组件参考:`dfs-dojo-widget-library/docs/catalog.md`
 - 安装指南:`deploy/INSTALL.md`
-- 仓库内相关:[WPO Agent-Native 机会分析](../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md)
+- 仓库内相关:[WPO Agent-Native 机会分析](../../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md)

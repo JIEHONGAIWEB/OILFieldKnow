@@ -2,13 +2,13 @@
 
 **收录日期:** 2026-11-10
 **本地路径:** `C:\Users\h224847\code\学习-code\react\react-app`
-**远程仓库:** `https://github.com/JIEHONGAIWEB/corePracticePerson`(台账中的"维护长久-项目建设",见 [long-term-maintenance-register.md](long-term-maintenance-register.md))
+**远程仓库:** `https://github.com/JIEHONGAIWEB/corePracticePerson`(台账中的"维护长久-项目建设",见 [long-term-maintenance-register.md](../long-term-maintenance-register.md))
 **类型:** 个人学习/实验项目 + AI 协作工作台(非 WPO 业务代码)
 **来源:** 项目 README、`AGENTS.md`、`docs/`、`skills/`、`src/master/`、`public/docs/system-manual.md` 等;内容以仓库为准。
 
-> Related: [WPO Agent-Native 机会分析](../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md)、
-> [DFS Dojo Armour 介绍](dfs-dojo-armour-overview.md)、
-> [AI Agent 趋势探索](../analysis/2026-11-10-ai-agent-trend-exploration-analysis.md)。
+> Related: [WPO Agent-Native 机会分析](../../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md)、
+> [DFS Dojo Armour 介绍](../dfs-harmony/dfs-dojo-armour-overview.md)、
+> [AI Agent 趋势探索](../../analysis/2026-11-10-ai-agent-trend-exploration-analysis.md)。
 
 ## 1. 一句话
 
@@ -19,7 +19,7 @@
 ## 2. 真正的价值
 
 1. **AI-first 仓库治理的完整样板**:`AGENTS.md` 规定"聊天是过程,docs 才是交付物";固定的知识落点(requirements / architecture / decisions / implementation / runbooks / knowledge / open-questions);配套 `templates/`(ADR、API、Bug、Decision、Feature、Skill)。可直接复制到别的项目。
-2. **把"沉淀"做成技能**:`docs-update-each-chat`、`docs-project-bootstrap-notes`(v1–v3)、`olivia-docs-acticture`(建文档结构)、`olivia-targeted-commit`、`olivia-git-opt`、`commit-to-skill` 等,把"做完一件事就记录成文档/技能"自动化。这正是 [WPO Agent 分析 5.5](../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md) 里"用户自己沉淀流程"的个人版实践。
+2. **把"沉淀"做成技能**:`docs-update-each-chat`、`docs-project-bootstrap-notes`(v1–v3)、`olivia-docs-acticture`(建文档结构)、`olivia-targeted-commit`、`olivia-git-opt`、`commit-to-skill` 等,把"做完一件事就记录成文档/技能"自动化。这正是 [WPO Agent 分析 5.5](../../analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md) 里"用户自己沉淀流程"的个人版实践。
 3. **一条跑得通的 Agent 流水线原型**:LangGraph `analysis → split → code`,能读需求 md、读 skill 作为提示、调用 Claude(服务端或本地 `claude --print` CLI)生成代码,前端可在 Spike 预览区直接触发并展示结构化结果。
 4. **文档系统本身是产品**:站内文档可新增/编辑/重命名/删除/拖拽排序/搜索,通过本地 `docs-server` 写回 `public/docs/`;流程图可保存到 `docs/flowcharts`。
 5. **踩坑已记录**:LangGraph 节点命名、ESM/CJS、浏览器不能打包 Anthropic Node SDK、Node 20 的 EBADENGINE 等,都有 IMPL/ARCH 文档。

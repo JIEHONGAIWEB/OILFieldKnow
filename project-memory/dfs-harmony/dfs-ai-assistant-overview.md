@@ -4,9 +4,9 @@
 **来源:** ai-assistant 项目的 README.md、AGENTS.md、docs/ARCHITECTURE.md,并核对了目录结构和部分源码文件头
 **状态:** 摘要说明
 
-> Related: [dspdm-mcp](../api/mcp/dspdm-mcp.md)(NL→SQL 查询服务)、
-> [wim-mcp](../api/mcp/wim-mcp.md)(井完整性证据服务)、
-> [AI Agent 趋势探索](../analysis/2026-11-10-ai-agent-trend-exploration-analysis.md)。
+> Related: [dspdm-mcp](../../api/mcp/dspdm-mcp.md)(NL→SQL 查询服务)、
+> [wim-mcp](../../api/mcp/wim-mcp.md)(井完整性证据服务)、
+> [AI Agent 趋势探索](../../analysis/2026-11-10-ai-agent-trend-exploration-analysis.md)。
 
 ## 1. 先说结论:文档之间有出入
 
@@ -26,7 +26,7 @@ DFS AI Assistant 是 FastAPI 服务(Python 3.13),现在是 Harmony Agent 平台�
 | 能力 | 说明 | 位置 |
 | --- | --- | --- |
 | 知识库管理 | 知识库、文档、分块的增删改查,用于 RAG(pgvector) | `pymsp_plugin/knowledge/` |
-| 视图结构与 SQL 示例的维护 | 为 [dspdm-mcp](../api/mcp/dspdm-mcp.md) 的 `query_database` **维护目录数据**(view schema、few-shot SQL 示例) | `chat/routers/dspdm_views_manager_router.py`、`dspdm_sql_example_router.py` |
+| 视图结构与 SQL 示例的维护 | 为 [dspdm-mcp](../../api/mcp/dspdm-mcp.md) 的 `query_database` **维护目录数据**(view schema、few-shot SQL 示例) | `chat/routers/dspdm_views_manager_router.py`、`dspdm_sql_example_router.py` |
 | MCP 服务器配置 | 管理租户可用的 MCP 服务(增删改查、验证连通) | `chat/routers/mcp_config_router.py` |
 | 页面提示词、设置、仪表盘 | 页面级提示词、租户设置、dashboard | `page_prompt_router.py`、`setting_router.py`、`dashboard_router.py` |
 | Harmony 代理 | 在浏览器和 Harmony 之间转发携带用户文本的请求(见下) | `chat/routers/harmony_proxy_router.py` |
@@ -92,7 +92,7 @@ README 详细描述了视图检索:**术语表扩展 → 稠密向量 + BM25 →
 
 - 检索评测脚本和用例**已搬到 `dspdm-mcp/evaluate/`**,原因是这里的检索实现已不在请求路径上,且两份实现已经分叉,这里 36 个用例有 19 个已与目录不符。
 - 本服务仍保留 `glossary.py` / `domain_glossary.json`,并负责视图结构和 SQL 示例的**维护**(种子脚本在 `scripts/`)。
-- 实现细节请看 [dspdm-mcp 文档](../api/mcp/dspdm-mcp.md)。
+- 实现细节请看 [dspdm-mcp 文档](../../api/mcp/dspdm-mcp.md)。
 
 ## 7. 认证
 
@@ -132,7 +132,7 @@ ai-assistant(本服务):知识库 / 视图结构与 SQL 示例维护 / MCP 配�
 ## 11. 对本项目(WPO)的启示
 
 - **Agent 运行时与数据/配置分离:** 业务数据维护和 Agent 编排分属不同服务,WPO 做 Agent 时也可以把"知识与配置管理"独立出来。
-- **MCP 配置可运行时调整:** 新增外部工具不用改代码,在界面里添加 MCP 服务即可。这与 [WPO 引入 MCP 分析](../analysis/2026-11-10-wpo-mcp-requirement-analysis.md) 的思路一致。
+- **MCP 配置可运行时调整:** 新增外部工具不用改代码,在界面里添加 MCP 服务即可。这与 [WPO 引入 MCP 分析](../../analysis/2026-11-10-wpo-mcp-requirement-analysis.md) 的思路一致。
 - **示例即资产:** 经过验证的 `问题 → SQL` 示例被当作提升准确率的最高杠杆,"业务沉淀"的做法值得借鉴。
 - **评测要跟着架构走:** 架构迁移让评测脚本大面积失效,说明评测依赖越少越稳。
 
