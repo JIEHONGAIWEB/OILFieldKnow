@@ -25,3 +25,5 @@
   — AI Agent + Model Management + Scheduler:模型驱动优化与实时闭环控制的边界。
 - [production/](production/README.md) — production-monitoring KPIs by production
   method (SF Oil / ESP / SF Gas / GL).
+  Includes [daily-well-production-data.md](production/daily-well-production-data.md) — 每日生产数据与 WPO 数据模型建议。
+  And [well-monitoring-indicator-system.md](production/well-monitoring-indicator-system.md) — 持续监测指标体系与 Agent 每日任务。

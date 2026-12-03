@@ -15,3 +15,7 @@ Production operations concepts: artificial lift methods, well testing, productio
 - [gl-wells-monitoring.md](gl-wells-monitoring.md) — GL (Gas Lift) Wells: dual
   Oil-Production / Gas-Injection summaries, injection KPIs, gas-lift efficiency,
   and the four-production-method comparison.
+- [daily-well-production-data.md](daily-well-production-data.md) — 油井每日生产数据:
+  六类数据(产量/状态/压温/设备/测试/事件)、三个数据层次、Daily Production 数据模型建议与 NULL 规则。
+- [well-monitoring-indicator-system.md](well-monitoring-indicator-system.md) — 持续监测指标体系:
+  四类指标、L1/L2/L3 频率分层、五维度、Agent 每日任务与 Well State 设计。
