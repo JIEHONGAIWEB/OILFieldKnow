@@ -13,14 +13,14 @@
 
 ## 2. WPO 服务是什么
 
-| 项 | 内容 |
-|---|---|
-| 定位 | Well Production Optimization:ESP 概览、地图可视化、workflow 集成、井机会(opportunity)API |
-| 技术 | Java 17,JAX-RS,MSP/Grizzly 运行时,MyBatis,Postgres |
-| 基础路径 | `/v1/wpo`,服务地址形如 `/services/{env}-wpo-prodoptimization-service/msp` |
+| 项    | 内容                                                                                                      |
+| ---- | ------------------------------------------------------------------------------------------------------- |
+| 定位   | Well Production Optimization:ESP 概览、地图可视化、workflow 集成、井机会(opportunity)API                               |
+| 技术   | Java 17,JAX-RS,MSP/Grizzly 运行时,MyBatis,Postgres                                                         |
+| 基础路径 | `/v1/wpo`,服务地址形如 `/services/{env}-wpo-prodoptimization-service/msp`                                     |
 | 数据来源 | 一部分来自 PDM(经 DSPDM / BusinessAPI,代码在 `pdm/*Query.java`);一部分来自自己的 Postgres schema(`wpo`),主要是 workflow 结果表 |
-| 兄弟服务 | 环境变量里还有 `WPO_ERL_SERVICE_URL`(esprunlife)、`WPO_WPE_SERVICE_URL`(perfevaluation),本地没有它们的源码,本文不覆盖 |
-| 配置 | DSIS 模式(`DSIS_CONF_WPO_APP=dev-wpo-app` 拉 `app-service-config`)或 Env 模式 |
+| 兄弟服务 | 环境变量里还有 `WPO_ERL_SERVICE_URL`(esprunlife)、`WPO_WPE_SERVICE_URL`(perfevaluation),本地没有它们的源码,本文不覆盖         |
+| 配置   | DSIS 模式(`DSIS_CONF_WPO_APP=dev-wpo-app` 拉 `app-service-config`)或 Env 模式                                 |
 
 ### 2.1 接口分组(按 Controller)
 
@@ -95,12 +95,12 @@ flowchart LR
 
 这是 MCP 层该加的业务逻辑,类似 `duplicate-app` 把多步流程做成一个动作。
 
-| 动作 | 所在工具 | 做什么 | 组合的后端调用 |
-|---|---|---|---|
-| `well-diagnosis` | `wpo_well_optimization_api` | 给一口井,一次返回:最新告警 + 当前性能 + 机会 + 模型质量 + 最近事件与备注 | `latest-active` + `performances/well` + `opportunities` + `model-qualities` + `event-logs` + `user-notes/latest` |
-| `top-opportunities` | `wpo_overview_api` | 按增油潜力排序,返回前 N 口井及原因 | `opportunities` + `oil-gain-potential`(必要时 + `status-overview`) |
-| `compare-to-target` | `wpo_overview_api` | 产量 vs 目标,按举升方式汇总差距 | `production/summaries` + `production/targets` |
-| `resolve-well` | 内部辅助 | 把用户说的井名或 `well1` 转成接口要的整数 ID | 见 4.3 |
+| 动作                  | 所在工具                        | 做什么                                         | 组合的后端调用                                                                                                          |
+| ------------------- | --------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `well-diagnosis`    | `wpo_well_optimization_api` | 给一口井,一次返回:最新告警 + 当前性能 + 机会 + 模型质量 + 最近事件与备注 | `latest-active` + `performances/well` + `opportunities` + `model-qualities` + `event-logs` + `user-notes/latest` |
+| `top-opportunities` | `wpo_overview_api`          | 按增油潜力排序,返回前 N 口井及原因                         | `opportunities` + `oil-gain-potential`(必要时 + `status-overview`)                                                  |
+| `compare-to-target` | `wpo_overview_api`          | 产量 vs 目标,按举升方式汇总差距                          | `production/summaries` + `production/targets`                                                                    |
+| `resolve-well`      | 内部辅助                        | 把用户说的井名或 `well1` 转成接口要的整数 ID                | 见 4.3                                                                                                            |
 
 ### 4.3 必须在 MCP 层统一的参数口径
 
@@ -199,14 +199,14 @@ WPO 的曲线、动力卡片点位、梯度图返回量可能很大,直接塞给
 
 ## 7. 与 Config Manager MCP 的对比
 
-| 维度 | Config Manager MCP | WPO MCP(建议) |
-|---|---|---|
-| 面向 | 平台管理员、配置 | 生产优化工程师、运营 |
-| 后端数量 | 多个微服务 | 1 个服务(兄弟服务待定) |
-| 读写比 | 读写都有,有破坏性操作 | 先只读 |
-| 核心价值 | 统一多服务入口、封装多步流程 | 统一参数口径、跨接口汇总诊断 |
-| 安全重点 | 破坏性操作确认、文件覆盖 | 响应体积、租户与权限 |
-| 工具数 | 6 | 5 |
+| 维度   | Config Manager MCP | WPO MCP(建议)    |
+| ---- | ------------------ | -------------- |
+| 面向   | 平台管理员、配置           | 生产优化工程师、运营     |
+| 后端数量 | 多个微服务              | 1 个服务(兄弟服务待定)  |
+| 读写比  | 读写都有,有破坏性操作        | 先只读            |
+| 核心价值 | 统一多服务入口、封装多步流程     | 统一参数口径、跨接口汇总诊断 |
+| 安全重点 | 破坏性操作确认、文件覆盖       | 响应体积、租户与权限     |
+| 工具数  | 6                  | 5              |
 
 ## 8. 未确认事项
 

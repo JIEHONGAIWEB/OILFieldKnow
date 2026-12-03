@@ -3,7 +3,8 @@
 说明 AI Agent 结合 **Model Management**(井模型库)与 **Model Scheduler**(任务调度)能做什么,以及它与"真正的实时闭环控制"的边界。
 
 > Related: [well-model-management.md](well-model-management.md)(井模型治理)、
-> [wpo-surveillance-concepts-zh.md](wpo-surveillance-concepts-zh.md)(WPO/WPE/WSO 概念)。
+> [wpo-surveillance-concepts-zh.md](wpo-surveillance-concepts-zh.md)(WPO/WPE/WSO 概念)、
+> [ai-software-architecture-traditional-vs-agent.md](ai-software-architecture-traditional-vs-agent.md)(传统软件 + Agent 体系)。
 
 ## AI Agent 的能力链路
 

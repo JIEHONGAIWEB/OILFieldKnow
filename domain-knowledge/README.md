@@ -23,6 +23,8 @@
   方案比选与模型校准中的应用。
 - [ai-agent-model-driven-optimization.md](ai-agent-model-driven-optimization.md)
   — AI Agent + Model Management + Scheduler:模型驱动优化与实时闭环控制的边界。
+- [ai-software-architecture-traditional-vs-agent.md](ai-software-architecture-traditional-vs-agent.md)
+  — 传统软件 + Agent 的企业软件体系(WPO 视角):四层结构、Agent-native、业务能力网络。
 - [production/](production/README.md) — production-monitoring KPIs by production
   method (SF Oil / ESP / SF Gas / GL).
   Includes [daily-well-production-data.md](production/daily-well-production-data.md) — 每日生产数据与 WPO 数据模型建议。
