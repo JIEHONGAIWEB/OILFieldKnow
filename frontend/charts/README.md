@@ -35,6 +35,9 @@ Charting/visualization conventions and library-specific notes.
   toolbar control / API source) without touching container or dumb components.
 - [chart-extension-manual-zh.md](chart-extension-manual-zh.md) — 中文扩展使用手册
   （新增 tab / 图表类型 / 工具栏控件 / 真实 API，四场景 + 检查清单）。
+- [wso-analysis-chart-architecture.md](wso-analysis-chart-architecture.md) —
+  Well Analysis `analysis-chart` 目录结构、运行时数据流、新增图表类型改造清单
+  （含流程图与 title→key 三张映射表的静默退化风险）。
 - [wso-analysis-chart-tooltip-field-mapping.md](wso-analysis-chart-tooltip-field-mapping.md) —
   Well Analysis chart tooltip field mapping: main API sources, analysis-parameters
   enrichment precedence, and per-chart fallback chains.
