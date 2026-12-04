@@ -77,6 +77,64 @@ flowchart LR
 
 沿用 Config Manager MCP 的做法:Bearer Token 透传、`action` 用 `Literal` 枚举约束、错误响应脱敏、服务 URL 来自环境变量。
 
+### 3.1 一次请求的处理流程(方案设计,未实现)
+
+```mermaid
+flowchart TD
+    A([Agent 发起工具调用<br/>tool + action + 参数]) --> B{"action 在枚举内?<br/>Literal 校验"}
+    B -->|否| E1([返回错误<br/>列出可用 action])
+    B -->|是| C{"需要写入?"}
+    C -->|"是: 15 个结果回写类"| E2([拒绝<br/>首期不开放写入])
+    C -->|否| N
+
+    subgraph NORM ["参数规范化层 · 4.3"]
+        N["规范化入口"] --> N1["lift_type → 目标接口的举升方式 ID<br/>及 productType"]
+        N1 --> N2["日期 ISO 8601 → 各接口格式<br/>MM/dd/yyyy · MM/dd/yyyy HH:mm · yyyy-MM-dd HH:mm:ss"]
+        N2 --> N3{"传入井名?"}
+        N3 -->|是| N4["resolve-well<br/>井名 → 整数 ID 或 well1 格式"]
+        N3 -->|否| N5["按接口格式转换井 ID"]
+        N4 --> N6["timezone 缺省取 WPO_DEFAULT_TIMEZONE"]
+        N5 --> N6
+        N6 --> N7{"井数量大?"}
+        N7 -->|"是: 井列表长"| N8["选 POST 版本"]
+        N7 -->|否| N9["选 GET 版本"]
+    end
+
+    N8 --> R["调用 WPO /v1/wpo<br/>透传用户 Bearer Token"]
+    N9 --> R
+    R --> S{"调用成功?"}
+    S -->|否| E3([脱敏后的错误响应])
+    S -->|是| O
+
+    subgraph OUT ["输出控制 · 4.4"]
+        O{"结果过大?<br/>曲线 · 动力卡片点位 · 梯度图"}
+        O -->|否| O1["按 fields 投影 · max_items 截断"]
+        O -->|是| O2["返回统计摘要<br/>极值 · 拐点 · 点数"]
+        O2 --> O3["可选 output_file<br/>文件在 MCP 容器内,Harmony /workspace 看不到"]
+    end
+
+    O1 --> Z([返回给 Agent])
+    O3 --> Z
+
+    W[("wpo-prodoptimization-service")] -.-> R
+    PDM[("PDM / DSPDM / BusinessAPI")] -.-> W
+    DB[("Postgres wpo schema")] -.-> W
+
+    classDef check fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef norm fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef be fill:#ffedd5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
+    classDef err fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    classDef out fill:#f3e8ff,stroke:#9333ea,color:#581c87,stroke-width:2px
+    class N,N1,N2,N4,N5,N6,N8,N9 norm
+    class R,W,PDM,DB be
+    class E1,E2,E3 err
+    class O1,O2,O3 out
+    style NORM fill:#f0fdf4,stroke:#16a34a,stroke-dasharray:4 3
+    style OUT fill:#faf5ff,stroke:#9333ea,stroke-dasharray:4 3
+```
+
+> 配色:🔵 蓝 = 校验判断;🟢 绿 = 参数规范化;🟠 橙 = 后端服务;🟣 紫 = 输出控制;🔴 红 = 错误 / 拒绝。
+
 ## 4. 建议的工具(只读,5 个)
 
 ### 4.1 工具与 action 对照
@@ -101,6 +159,55 @@ flowchart LR
 | `top-opportunities` | `wpo_overview_api`          | 按增油潜力排序,返回前 N 口井及原因                         | `opportunities` + `oil-gain-potential`(必要时 + `status-overview`)                                                  |
 | `compare-to-target` | `wpo_overview_api`          | 产量 vs 目标,按举升方式汇总差距                          | `production/summaries` + `production/targets`                                                                    |
 | `resolve-well`      | 内部辅助                        | 把用户说的井名或 `well1` 转成接口要的整数 ID                | 见 4.3                                                                                                            |
+
+#### 封装动作流程图
+
+```mermaid
+flowchart LR
+    subgraph WD ["well-diagnosis · 单井诊断"]
+        direction TB
+        W0([输入: 井名或井 ID]) --> W1["resolve-well"]
+        W1 --> W2["latest-active<br/>最新告警"]
+        W1 --> W3["performances/well<br/>当前性能"]
+        W1 --> W4["opportunities<br/>机会"]
+        W1 --> W5["model-qualities<br/>模型质量"]
+        W1 --> W6["event-logs + user-notes/latest<br/>最近事件与备注"]
+        W2 --> W7["汇总为一份诊断摘要"]
+        W3 --> W7
+        W4 --> W7
+        W5 --> W7
+        W6 --> W7
+    end
+
+    subgraph TO ["top-opportunities · 机会排名"]
+        direction TB
+        T0([输入: N · 举升方式 · 日期]) --> T1["opportunities"]
+        T0 --> T2["oil-gain-potential"]
+        T1 --> T3["按增油潜力排序"]
+        T2 --> T3
+        T3 --> T4{"需要过滤状态?"}
+        T4 -->|是| T5["+ status-overview 过滤"]
+        T4 -->|否| T6["前 N 口井及原因"]
+        T5 --> T6
+    end
+
+    subgraph CT ["compare-to-target · 产量对目标"]
+        direction TB
+        C0([输入: 日期范围]) --> C1["production/summaries"]
+        C0 --> C2["production/targets"]
+        C1 --> C3["按举升方式汇总差距"]
+        C2 --> C3
+    end
+
+    classDef inp fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef rdcall fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef outp fill:#ffedd5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
+    class W0,T0,C0 inp
+    class W1,W2,W3,W4,W5,W6,T1,T2,C1,C2,T5 rdcall
+    class W7,T3,T6,C3 outp
+```
+
+> 蓝 = 输入;绿 = 对 WPO 的单个读调用(并行);橙 = MCP 层汇总结果。一个动作内部多次调用互不依赖时可并行。
 
 ### 4.3 必须在 MCP 层统一的参数口径
 
@@ -170,6 +277,41 @@ WPO 的曲线、动力卡片点位、梯度图返回量可能很大,直接塞给
 
 **未验证:** 我在 WPO 源码里**没有 grep 到** `service-configs`、`log-level`、`mml-error`、`service-info`。这些端点如果存在,应该是 MSP 运行时框架统一提供的(Tenant Manager 等服务也是这样),需要实际访问一次确认。如果 WPO 没有,`service_config_api` 和 `service_debug_api` 对它不可用。
 
+### 5.4 需求路由:该用哪个 MCP / 工具
+
+```mermaid
+flowchart TD
+    A([用户需求]) --> B{"需求类型"}
+    B -->|"查看生产 / 告警 / 机会 / 单井分析"| R1["WPO Insights MCP<br/>只读 5 个工具"]
+    B -->|"查看或修改服务配置 · 热加载"| C1{"WPO 暴露 /service-configs?<br/>未验证"}
+    B -->|"调日志级别 · 查构建信息"| C2{"WPO 暴露 /log-level · /service-info?<br/>未验证"}
+    B -->|"查 DSIS 配置 dev-wpo-app"| D1["Config Manager MCP<br/>dsis_config_api"]
+    B -->|"直接查 PDM 数据"| D2["Config Manager MCP<br/>pdm_api"]
+    B -->|"写入计算结果"| W{"是 workflow 引擎回写?"}
+
+    C1 -->|是| D3["service_config_api"]
+    C1 -->|否| X1([不可用: 需 WPO 先暴露端点])
+    C2 -->|是| D4["service_debug_api"]
+    C2 -->|否| X1
+
+    W -->|"是: Harmony / P7 回写"| X2([走 workflow 通道<br/>MCP 不介入])
+    W -->|"否: 人工修正等"| N["P3 窄写工具<br/>confirm=true · 先 dry-run 返回条数<br/>只允许写自己租户"]
+    N --> K{"业务确认?"}
+    K -->|否| X3([不开放])
+    K -->|是| N2["仅开放具体某一类写入<br/>不开放通用写入"]
+
+    classDef new fill:#dcfce7,stroke:#16a34a,stroke-width:2px
+    classDef old fill:#f3f4f6,stroke:#6b7280,stroke-dasharray:4 3
+    classDef no fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    classDef risk fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class R1 new
+    class D1,D2,D3,D4 old
+    class X1,X2,X3 no
+    class N,N2 risk
+```
+
+> 绿 = 新做的只读 MCP;灰虚线 = 复用现有 Config Manager MCP;黄 = 谨慎项;红 = 不可用 / 不开放。`/service-configs`、`/log-level` 等端点是否存在见 5.3「未验证」。
+
 ## 6. 落地需要的信息与步骤
 
 ### 6.1 MCP 需要的环境变量(参照 Config Manager MCP)
@@ -187,6 +329,21 @@ WPO 的曲线、动力卡片点位、梯度图返回量可能很大,直接塞给
 | P0 | `wpo_overview_api`、`wpo_alarm_api`,加 `top-opportunities`;统一参数口径 | 低,只读 |
 | P1 | `wpo_well_optimization_api`(含 `well-diagnosis`)、输出控制 | 低,但要处理大响应 |
 | P2 | `wpo_esp_srp_api`、`wpo_activity_api` | 低 |
+
+```mermaid
+flowchart LR
+    G0{"先确认 6.3<br/>Token 权限 · 网络可达 · 响应大小 · 井 ID 来源"} -->|通过| P0["P0 只读<br/>overview + alarm<br/>top-opportunities<br/>统一参数口径"]
+    G0 -->|未通过| G1([先补确认项])
+    P0 --> P1["P1 well_optimization<br/>well-diagnosis · 输出控制"]
+    P1 --> P2["P2 esp_srp + activity"]
+    P2 --> Q{"业务确实需要写入?"}
+    Q -->|是| P3["P3 窄写工具<br/>confirm + dry-run"]
+    Q -->|否| DONE([保持只读])
+    classDef lo fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef mid fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class P0,P1,P2 lo
+    class P3 mid
+```
 | P3(可选) | 窄写工具,带 confirm 与 dry-run | 中,需要业务确认 |
 
 ### 6.3 先要确认的事

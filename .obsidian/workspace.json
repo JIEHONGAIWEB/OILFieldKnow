@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "domain-knowledge/production/well-monitoring-indicator-system.md",
+                "file": "requirement-ideas/wpo-prodoptimization-mcp-opportunity.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "well-monitoring-indicator-system"
+              "title": "wpo-prodoptimization-mcp-opportunity"
             }
           }
         ]
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "domain-knowledge/production/well-monitoring-indicator-system.md",
+                "file": "requirement-ideas/wpo-prodoptimization-mcp-opportunity.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,9 +190,17 @@
   },
   "active": "42b54de2656e1bf4",
   "lastOpenFiles": [
+    "requirement-ideas/sedjcIO2J",
+    "requirement-ideas/README.md",
     "requirement-ideas/wpo-prodoptimization-mcp-opportunity.md",
-    "domain-knowledge/ai-software-architecture-traditional-vs-agent.md",
+    "requirement-ideas/wpo-prodoptimization-mcp-opportunity.md.tmp.20544.43874eef8583",
+    "project-memory/dspdm/dspdm-services-analysis.md",
+    "project-memory/dspdm/dspdm-repositories-framework.md",
+    "project-memory/dspdm/dspdm-mcp-analysis.md",
+    "project-memory/config-manager-mcp/config-manager-mcp-new-application-flow.md",
+    "project-memory/config-manager-mcp/config-manager-mcp-architecture.md",
     "domain-knowledge/production/well-monitoring-indicator-system.md",
+    "domain-knowledge/ai-software-architecture-traditional-vs-agent.md",
     "domain-knowledge/production/daily-well-production-data.md",
     "domain-knowledge/production/esp-wells-monitoring.md",
     "domain-knowledge/production/gl-wells-monitoring.md",
@@ -209,13 +217,6 @@
     "project-memory/feature-memory.md",
     "project-memory/credentials.local.md",
     "project-memory/coding-memory.md",
-    "project-memory/business-memory.md",
-    "project-memory/bug-memory.md",
-    "project-memory/architecture-memory.md",
-    "project-memory/dspdm/dspdm-services-analysis.md",
-    "project-memory/bulk-import/bulk-import-load-child-mfe-list.md",
-    "project-memory/bulk-import/bulk-import-architecture.md",
-    "agents/harmony/PLAN-20261201-agent-workflow-run-button.md",
     "project-memory/dspdm/sedXUzrRl",
     "project-memory/sedAQ1l4K",
     "project-memory/dfs-harmony",
@@ -224,7 +225,6 @@
     "project-memory/subsurface-studio-harmony",
     "project-memory/dspdm",
     "project-memory/dfs-dojo-armour",
-    "project-memory/dfs-ai-assistant",
-    "project-memory/config-manager-mcp"
+    "project-memory/dfs-ai-assistant"
   ]
 }
