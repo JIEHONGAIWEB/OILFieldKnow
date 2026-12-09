@@ -37,7 +37,7 @@
 - [2026-11-26-dev-local-branch-evaluation-analysis.md](2026-11-26-dev-local-branch-evaluation-analysis.md) — 本地 dev 分支评估(双评分制)
 - [2026-11-26-developer-retention-assessment-analysis.md](2026-11-26-developer-retention-assessment-analysis.md) — 开发人员保留与人员配置评估(初步判断,含验证周期与决策矩阵;涉及个人评价,敏感)
 
-- [2026-11-26-mid-vs-senior-developer-difference-analysis.md](2026-11-26-mid-vs-senior-developer-difference-analysis.md) — 中级与高级开发人员差异(结合 Angular / DFS / WPO 举例,含团队盘点五问;涉及个人判断,敏感)
+- [2026-11-26-mid-vs-senior-developer-difference-analysis.md](评估开发人员工程能力2026-11-26-mid-vs-senior-developer-difference-analysis.md) — 中级与高级开发人员差异(结合 Angular / DFS / WPO 举例,含团队盘点五问;涉及个人判断,敏感)
 - [2026-12-02-well-analysis-date-schematic-kpi-sequence-analysis.md](2026-12-02-well-analysis-date-schematic-kpi-sequence-analysis.md) — Well Analysis 日期生效后 Schematic / KPI 请求时序(会先发一次旧/空日期的 schematic 请求;KPI 固定实时口径、不跟随日期;含 2 个待确认项)
 
 ## 推荐写作流程

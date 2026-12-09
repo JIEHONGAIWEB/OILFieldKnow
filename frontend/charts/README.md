@@ -41,3 +41,5 @@ Charting/visualization conventions and library-specific notes.
 - [wso-analysis-chart-tooltip-field-mapping.md](wso-analysis-chart-tooltip-field-mapping.md) —
   Well Analysis chart tooltip field mapping: main API sources, analysis-parameters
   enrichment precedence, and per-chart fallback chains.
+- [chart-architecture-capability-assessment-zh.md](评估开发人员工程能力-chart-architecture-capability-assessment-zh.md) —
+  用业务封装 vs 主题封装两种 Chart 架构评估开发人员工程能力：能力矩阵、25→50 Chart 设计题、架构判断力。
