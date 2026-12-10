@@ -40,4 +40,4 @@ Rolling, append-friendly memory files an AI assistant should read at the start o
 
 ## 相关
 
-- [../requirement-ideas/wpo-prodoptimization-mcp-opportunity.md](../requirement-ideas/wpo-prodoptimization-mcp-opportunity.md):WPO ProdOptimization 服务能做什么 MCP(原索引误列于此,文件实际在 requirement-ideas/)
+- [../requirement-ideas/wpo-prodoptimization-mcp-opportunity.md](wpo-调研-agent-wpo-prodoptimization-mcp-opportunity.md):WPO ProdOptimization 服务能做什么 MCP(原索引误列于此,文件实际在 requirement-ideas/)

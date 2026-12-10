@@ -1,5 +1,6 @@
 {
   "showRibbon": false,
-  "cssTheme": "Border",
-  "theme": "system"
+  "cssTheme": "Kakano",
+  "theme": "system",
+  "accentColor": "#9d85d5"
 }

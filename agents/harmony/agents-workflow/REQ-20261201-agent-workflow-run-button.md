@@ -1,6 +1,6 @@
 # REQ-20261201:Agent Workflow 一键 Run(自动执行 check Agent 并生成报告)
 
-- 状态:已实现,待验收(方案见 [PLAN](PLAN-20261201-agent-workflow-run-button.md),实现见 [IMPL](IMPL-20261201-agent-workflow-run-button.md))
+- 状态:已实现,待验收(方案见 [PLAN](PLAN-20261201-agent-workflow-run-button.md),实现见 [IMPL](个人项目-实现-agents-界面化调用-IMPL-20261201-agent-workflow-run-button.md))
 - 日期:2026-12-01
 - 范围:Relay 工作流控制台(`agent-workflow-2`)+ 一个新的真实后端;接入的 Agent:[check-bulk-import](check-bulk-import/)、[check-wpo](check-wpo/)
 - 工作流代码:`C:\Users\h224847\AI-PROJECTS\3-AI-agents\agent-workflow-2`(Angular 19,以下称 Relay)
@@ -139,5 +139,5 @@ Orchestrator ──► check-bulk-import ──┐
 - 工作流代码:`agent-workflow-2`(`src/app/services/workflow-live.service.ts`、`src/app/models/workflow.models.ts`、`server/mock-sse.mjs`)
 - [check-bulk-import](check-bulk-import/agent.json) / [system_prompt.md](check-bulk-import/system_prompt.md)
 - [check-wpo](check-wpo/agent.json) / [system_prompt.md](check-wpo/system_prompt.md)
-- [agents/README.md](../README.md) 中的 Harmony Agent 章节
+- [agents/README.md](agents/README.md) 中的 Harmony Agent 章节
 - 需求索引:[feature-history/requirements-index.md](../../feature-history/requirements-index.md)

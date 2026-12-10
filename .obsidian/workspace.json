@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "frontend/charts/评估开发人员工程能力-chart-architecture-capability-assessment-zh.md",
+                "file": "PLAN-20261201-agent-workflow-run-button.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "评估开发人员工程能力-chart-architecture-capability-assessment-zh"
+              "title": "PLAN-20261201-agent-workflow-run-button"
             }
           }
         ],
@@ -176,7 +176,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "frontend/charts/评估开发人员工程能力-chart-architecture-capability-assessment-zh.md",
+                "file": "PLAN-20261201-agent-workflow-run-button.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -203,10 +203,30 @@
       "bases:新建数据库": false
     }
   },
-  "active": "babe465051c3b796",
+  "active": "7d11d33a8e93c2f9",
   "lastOpenFiles": [
-    "frontend/charts/评估开发人员工程能力2026-11-26-mid-vs-senior-developer-difference-analysis.md",
+    "agents/harmony/check-wpo/system_prompt.md",
+    "agents/harmony/check-wpo/agent.json",
+    "agents/harmony/check-wpo",
+    "agents/harmony/check-bulk-import/system_prompt.md",
+    "agents/harmony/check-bulk-import/agent.json",
+    "agents/harmony/check-bulk-import",
+    "agents/harmony/agents-workflow",
+    "REQ-20261201-agent-workflow-run-button.md",
+    "PLAN-20261201-agent-workflow-run-button.md",
+    "个人项目-实现-agents-界面化调用-IMPL-20261201-agent-workflow-run-button.md",
+    "requirement-ideas/model-manager-agent调研-2026-11-11-model-management-agent-prd-example.md",
+    "requirement-ideas/README.md",
+    "requirement-ideas/scan-提出问题-2026-11-10-prod-build-security-scan.md",
+    "requirement-ideas/wpo-优化点-2026-11-30-wpo-navigation-and-request-adaptation.md",
+    "requirement-ideas/wpo-调研-agent-wpo-prodoptimization-mcp-opportunity.md",
+    "api/rest/microservice-api.md",
+    "api/rest/README.md",
+    "api/rest/wso-api-list.md",
+    "api/rest/esp-production-summaries-api.md",
+    "api/rest/backend-api.md",
     "frontend/charts/评估开发人员工程能力-chart-architecture-capability-assessment-zh.md",
+    "frontend/charts/评估开发人员工程能力2026-11-26-mid-vs-senior-developer-difference-analysis.md",
     "business-model/domains/wpe-wso-surveillance.md",
     "frontend/charts/adding-a-business-layer.md",
     "frontend/charts/wso-analysis-chart-architecture.md",
@@ -216,30 +236,10 @@
     "frontend/charts/README.md.tmp.25292.7f216bd064fc",
     "frontend/charts/wso-analysis-chart-architecture.md.tmp.25292.05523ba8f34b",
     "feature-history/2026-12-01-wpo-stage-1-optimization.md",
-    "requirement-ideas/2026-11-30-wpo-navigation-and-request-adaptation.md",
     "domain-knowledge/wpo-surveillance-concepts-zh.md",
     "domain-knowledge/wpo-surveillance-concepts.md",
-    "requirement-ideas/wpo-prodoptimization-mcp-opportunity.md",
     "business-model/workflows/wpo-core-workflow-chain.md",
-    "analysis/2026-11-09-project-doc-entry-optimization-analysis.md",
-    "analysis/2026-11-10-wpo-agent-native-opportunity-analysis.md",
-    "analysis/2026-11-10-wpo-mcp-requirement-analysis.md",
-    "analysis/2026-11-12-spe-insight-agent-capability-analysis.md",
-    "analysis/2026-11-12-ui-automation-agent-steps-analysis.md",
-    "open-questions/2026-11-25-agent-ui-entry-answer-not-understandable.md",
-    "analysis/2026-11-26-advanced-engineering-governance-course-analysis.md",
-    "analysis/2026-11-26-maintainability-cross-module-comparison-analysis.md",
-    "analysis/2026-11-26-shared-com-chart-com-map-maintainability-assessment-analysis.md",
-    "project-memory/dspdm/dspdm-services-analysis.md",
-    "communication/email.md",
-    "coding-standards/frontend-angular-primeng-zh.md",
-    "domain-knowledge/glossary.md",
     "requirement-ideas/sedjcIO2J",
-    "requirement-ideas/wpo-prodoptimization-mcp-opportunity.md.tmp.20544.43874eef8583",
-    "project-memory/dspdm/sedXUzrRl",
-    "project-memory/sedAQ1l4K",
-    "project-memory/dfs-harmony",
-    "project-memory/dspdm-services-analysis.md.tmp.30152.c301a3053894",
-    "project-memory/core-practice-person"
+    "requirement-ideas/wpo-prodoptimization-mcp-opportunity.md.tmp.20544.43874eef8583"
   ]
 }

@@ -156,7 +156,7 @@ flowchart LR
     SVC --> NOTI --> ES
 ```
 
-- **WPO 依赖 DSPDM。** WPO 前端文档里写明经 `/dspdmservice/common` 做通用 BO 查询;WPO 后端的环境变量有 `DSPDM_SERVICE_URL`、`DSPDM_BUSINESS_SERVICE_URL`(见 [wpo-prodoptimization-mcp-opportunity.md](../../requirement-ideas/wpo-prodoptimization-mcp-opportunity.md))。所以 `dspdm-services` 的 API 变化会直接影响 WPO。
+- **WPO 依赖 DSPDM。** WPO 前端文档里写明经 `/dspdmservice/common` 做通用 BO 查询;WPO 后端的环境变量有 `DSPDM_SERVICE_URL`、`DSPDM_BUSINESS_SERVICE_URL`(见 [wpo-prodoptimization-mcp-opportunity.md](wpo-调研-agent-wpo-prodoptimization-mcp-opportunity.md))。所以 `dspdm-services` 的 API 变化会直接影响 WPO。
 - **MCP 有两条路:** Config Manager MCP 的 `pdm_api` 走 PDM Service 的读写;`dspdm-mcp` 直接用 SQL 读库。两者用途不同,不要混用。
 - **`dspdm-notifications` 是单向出口:** PDM365 API 调它,它通知 DSIS 去增量爬取,供 Enterprise Search 用。
 

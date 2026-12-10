@@ -26,8 +26,8 @@
 | [discuss-docs](#discuss-docs) | Copilot 角色提示词 | [discuss-docs.agent.md](copilot/discuss-docs.agent.md) | 文件未定义启动方式(待确认) |
 | [docs-analysis](#docs-analysis) | 文档目录规范 | [docs-analysis.agent.md](copilot/docs-analysis.agent.md) | 不可直接调用,作为规范参考 |
 | [angularDeveloper 模板](#angulardeveloper-模板) | Copilot Agent 模板 | [angularDeveloper.agent.md](copilot/angularDeveloper.agent.md) | 未完成,暂无启动方式 |
-| [check-bulk-import](#check-bulk-import) | Harmony Agent | [harmony/check-bulk-import/agent.json](harmony/check-bulk-import/agent.json) | <mark>在 Harmony 平台加载 `agent.json`,需设置环境变量 `WPO_TOKEN`</mark> |
-| [check-wpo](#check-wpo) | Harmony Agent | [harmony/check-wpo/agent.json](harmony/check-wpo/agent.json) | <mark>在 Harmony 平台加载 `agent.json`,需设置环境变量 `WPO_TOKEN`</mark> |
+| [check-bulk-import](#check-bulk-import) | Harmony Agent | [check-bulk-import/agent.json](check-bulk-import/agent.json) | <mark>在 Harmony 平台加载 `agent.json`,需设置环境变量 `WPO_TOKEN`</mark> |
+| [check-wpo](#check-wpo) | Harmony Agent | [check-wpo/agent.json](check-wpo/agent.json) | <mark>在 Harmony 平台加载 `agent.json`,需设置环境变量 `WPO_TOKEN`</mark> |
 
 ---
 
@@ -303,8 +303,8 @@ Copilot 的 `.agent.md` 文件位于 [copilot/](copilot/)。启动统一为:复�
 
 ### check-bulk-import
 
-- **定义文件**:[harmony/check-bulk-import/agent.json](harmony/check-bulk-import/agent.json)
-- **系统提示词**:[harmony/check-bulk-import/system_prompt.md](harmony/check-bulk-import/system_prompt.md)
+- **定义文件**:[check-bulk-import/agent.json](check-bulk-import/agent.json)
+- **系统提示词**:[harmony/check-bulk-import/system_prompt.md](check-bulk-import/system_prompt.md)
 - **平台 / 模型**:`harmony.dev/v1`;`claude-sonnet-4-5`(anthropic-compatible,max_tokens 16384);沙箱 `http://localhost:2026/mcp`,禁用 `io` 工具块。
 - **用途**:检测 DFS 中 bulk-import 远程入口是否可用,必要时自动创建模块(不创建菜单)。
 - **检测流程**:
@@ -322,8 +322,8 @@ Copilot 的 `.agent.md` 文件位于 [copilot/](copilot/)。启动统一为:复�
 
 ### check-wpo
 
-- **定义文件**:[harmony/check-wpo/agent.json](harmony/check-wpo/agent.json)
-- **系统提示词**:[harmony/check-wpo/system_prompt.md](harmony/check-wpo/system_prompt.md)
+- **定义文件**:[check-wpo/agent.json](check-wpo/agent.json)
+- **系统提示词**:[harmony/check-wpo/system_prompt.md](check-wpo/system_prompt.md)
 - **平台 / 模型**:同 check-bulk-import(`harmony.dev/v1`;`claude-sonnet-4-5`;沙箱 `http://localhost:2026/mcp`)。
 - **用途**:仿照 check-bulk-import,检测 DFS 中 **wpo-app**(`appId=dfs_wpo`)远程入口是否可用。**只读检测,没有自动创建模块的步骤**,不通过时只报告,由用户处理。
 - **检测流程**:
@@ -334,7 +334,7 @@ Copilot 的 `.agent.md` 文件位于 [copilot/](copilot/)。启动统一为:复�
 - **已验证**:`entryId=wpo-app.appshost.dfs`,`version.txt` 在 tiger 环境返回 200(8 字符版本号)。
 - **环境变量**:`DFS_BASE`、`AUTH_ENV=WPO_TOKEN`(route-configs 带 `Authorization: Bearer`)。
 - **输出**:固定两个分类(wpo-app 部署与注册信息 / 链接情况),每项 ✅/❌/⏸,末尾一行总判定。
-  通过时的示例输出见 [system_prompt.md](harmony/check-wpo/system_prompt.md) 末尾的“结果参考”。
+  通过时的示例输出见 [system_prompt.md](check-wpo/system_prompt.md) 末尾的“结果参考”。
 - **注意**:`system_prompt.file` 为 `agents/check-wpo/system_prompt.md`,是原项目相对路径,部署时按目标项目结构调整。
 
 ### check 工作流(Relay 一键 Run)
@@ -342,12 +342,12 @@ Copilot 的 `.agent.md` 文件位于 [copilot/](copilot/)。启动统一为:复�
 不是 Agent 条目,而是把上面两个 check 做成可一键执行、带可视化和报告的工作流:Relay 控制台点 Run,后端用确定性代码并行执行 check-bulk-import 与 check-wpo(只读),界面可勾选要检查的项,结束后生成 Markdown 报告。
 
 - **文档**(均在 [harmony/](harmony/)):
-  [需求 REQ-20261201](harmony/REQ-20261201-agent-workflow-run-button.md) ·
-  [方案 PLAN-20261201](harmony/PLAN-20261201-agent-workflow-run-button.md) ·
-  [实现说明 IMPL-20261201](harmony/IMPL-20261201-agent-workflow-run-button.md)
+  [需求 REQ-20261201](REQ-20261201-agent-workflow-run-button.md) ·
+  [方案 PLAN-20261201](PLAN-20261201-agent-workflow-run-button.md) ·
+  [实现说明 IMPL-20261201](个人项目-实现-agents-界面化调用-IMPL-20261201-agent-workflow-run-button.md)
 - **代码**:`C:\Users\h224847\AI-PROJECTS\3-AI-agents\agent-workflow-2`(Angular 前端 + `server/check-runner/` Node 后端),不在本仓库内。
 - **启动**:<mark>后端 `npm run check-runner`(token 来自 `WPO_TOKEN` 或项目根目录 `env.txt`),前端 `npm start` 后访问 `http://localhost:4200/?api=http://localhost:8787`</mark>。
-- **规则来源**:检查规则以 [check-bulk-import](harmony/check-bulk-import/system_prompt.md)、[check-wpo](harmony/check-wpo/system_prompt.md) 的 `system_prompt.md` 为准,后端代码需与之同步。
+- **规则来源**:检查规则以 [check-bulk-import](check-bulk-import/system_prompt.md)、[check-wpo](check-wpo/system_prompt.md) 的 `system_prompt.md` 为准,后端代码需与之同步。
 
 ---
 
