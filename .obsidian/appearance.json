@@ -1,6 +1,6 @@
 {
   "showRibbon": false,
-  "cssTheme": "Kakano",
+  "cssTheme": "Catppuccin",
   "theme": "system",
-  "accentColor": "#9d85d5"
+  "accentColor": "#2698df"
 }
