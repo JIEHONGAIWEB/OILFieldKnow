@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "cd7d933dee8523e9",
+        "id": "6cf41f9c5c8fd08a",
         "type": "tabs",
         "children": [
           {
-            "id": "babe465051c3b796",
+            "id": "dee9a4b5467d361f",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "project-memory/dspdm/dspdm-mcp-analysis.md",
-                "mode": "preview",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "dspdm-mcp-analysis"
+              "title": "新标签页"
             }
           }
         ]
@@ -161,7 +157,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "project-memory/dspdm/dspdm-mcp-analysis.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -188,10 +183,22 @@
       "bases:新建数据库": false
     }
   },
-  "active": "babe465051c3b796",
+  "active": "dee9a4b5467d361f",
   "lastOpenFiles": [
-    "project-memory/dspdm/dspdm-mcp-analysis.md",
+    "analysis/2026-11-26-maintainability-cross-module-comparison-analysis.md",
+    "analysis/2026-11-26-shared-com-chart-com-map-maintainability-assessment-analysis.md",
+    "analysis/2026-11-26-trend-analysis-developer-level-report-analysis.md",
+    "analysis/2026-11-26-wpe-well-test-validation-overview-maintainability-assessment-analysis.md",
+    "analysis/2026-12-02-well-analysis-date-schematic-kpi-sequence-analysis.md",
+    "architecture-decision/0003-com-map-generic-engine-domain-adapter.md",
+    "architecture-decision/0002-data-driven-chart-layering.md",
+    "architecture-decision/0001-module-federation-remote.md",
+    "business-model/domains/wpe-wso-surveillance.md",
+    "business-model/workflows/wpo-core-workflow-chain.md",
+    "frontend/charts/chart-extension-manual-zh.md",
+    "frontend/charts/adding-a-business-layer.md",
     "project-memory/WSO-analysis.md",
+    "project-memory/dspdm/dspdm-mcp-analysis.md",
     "project-memory/WSO-analysis.md.tmp.23560.2a44e86c84f5",
     "project-memory/WPEScript-analysis.md",
     "requirement-ideas/wpo-调研-agent-wpo-prodoptimization-mcp-opportunity.md",
@@ -210,21 +217,9 @@
     "个人项目-实现-agents-界面化调用-IMPL-20261201-agent-workflow-run-button.md",
     "requirement-ideas/README.md",
     "api/rest/microservice-api.md",
-    "api/rest/README.md",
-    "api/rest/wso-api-list.md",
-    "api/rest/esp-production-summaries-api.md",
-    "api/rest/backend-api.md",
-    "frontend/charts/评估开发人员工程能力-chart-architecture-capability-assessment-zh.md",
-    "frontend/charts/评估开发人员工程能力2026-11-26-mid-vs-senior-developer-difference-analysis.md",
-    "business-model/domains/wpe-wso-surveillance.md",
-    "frontend/charts/adding-a-business-layer.md",
-    "frontend/charts/wso-analysis-chart-architecture.md",
     "frontend/charts/wso-analysis-chart-architecture.md.tmp.25292.ef95d47f5cd4",
-    "frontend/charts/wso-analysis-chart-tooltip-field-mapping.md",
-    "frontend/charts/wso-chart-panel-architecture.md",
     "frontend/charts/README.md.tmp.25292.7f216bd064fc",
     "frontend/charts/wso-analysis-chart-architecture.md.tmp.25292.05523ba8f34b",
-    "feature-history/2026-12-01-wpo-stage-1-optimization.md",
     "requirement-ideas/sedjcIO2J"
   ]
 }
