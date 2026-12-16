@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "00b5283ee065c1bc",
+        "id": "153360a6a9d2ab3a",
         "type": "tabs",
         "children": [
           {
-            "id": "8c78fb481c2b5f4c",
+            "id": "d6413fa33b6a4a69",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "analysis/2026-12-02-well-analysis-date-schematic-kpi-sequence-analysis.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "2026-12-02-well-analysis-date-schematic-kpi-sequence-analysis"
             }
           }
         ]
@@ -225,8 +229,10 @@
   },
   "active": "dee9a4b5467d361f",
   "lastOpenFiles": [
-    "project-memory/config-manager-mcp/mcp价值-新租户新房间-使用场景-config-manager-mcp-overview.md",
+    "analysis/2026-12-02-well-analysis-date-schematic-kpi-sequence-analysis.md",
+    "architecture-decision/0003-com-map-generic-engine-domain-adapter.md",
     "project-memory/config-manager-mcp/新建租户app-全流程-config-manager-mcp-new-application-flow.md",
+    "project-memory/config-manager-mcp/mcp价值-新租户新房间-使用场景-config-manager-mcp-overview.md",
     "project-memory/config-manager-mcp/config-manager-mcp-architecture.md",
     "project-memory/config-manager-mcp/mcp-架构图展示-config-manager-mcp-architecture-zh.md",
     "requirement-ideas/wpo-调研-agent-wpo-prodoptimization-mcp-opportunity.md",
@@ -250,8 +256,6 @@
     "domain-knowledge/production/sf-gas-wells-monitoring.md",
     "domain-knowledge/production/README.md",
     "domain-knowledge/production/oil-rate-kpis.md",
-    "domain-knowledge/production/gl-wells-monitoring.md",
-    "domain-knowledge/production/esp-wells-monitoring.md",
     "project-memory/WSO-analysis.md.tmp.23560.2a44e86c84f5",
     "agents/harmony/check-wpo/agent.json",
     "agents/harmony/check-wpo",
