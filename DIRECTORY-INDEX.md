@@ -30,7 +30,7 @@
   - [project-memory/bulk-import/bulk-import-load-child-mfe-list.md](project-memory/bulk-import/bulk-import-load-child-mfe-list.md):bulk-import 子 MFE(PDM)解析逻辑与三级兜底
   - [project-memory/bulk-import/bulk-import-pdm-resource-loading.md](project-memory/bulk-import/bulk-import-pdm-resource-loading.md):bulk-import 加载 PDM 配置与资源流程
   - [project-memory/bulk-import/wim-bulk-import-mfe-loading.md](project-memory/bulk-import/wim-bulk-import-mfe-loading.md):WIM(dswim-spa)宿主加载 bulk-import 远程模块流程与已知问题
-- [project-memory/config-manager-mcp/config-manager-mcp-overview.md](价值-新租户新房间-使用场景-config-manager-mcp-overview.md):Config Manager MCP 结构化速览
+- [project-memory/config-manager-mcp/config-manager-mcp-overview.md](mcp价值-新租户新房间-使用场景-config-manager-mcp-overview.md):Config Manager MCP 结构化速览
 - [project-memory/config-manager-mcp/config-manager-mcp-architecture-zh.md](mcp-架构图展示-config-manager-mcp-architecture-zh.md):Config Manager MCP 详细文档(6 个业务工具、鉴权安全、DSIS 应用复制;[英文版](project-memory/config-manager-mcp/config-manager-mcp-architecture.md))
   - 维护长久-知识图谱:JIEHONGAIWEB/OILFieldKnow
   - 维护长久-项目建设:JIEHONGAIWEB/corePracticePerson

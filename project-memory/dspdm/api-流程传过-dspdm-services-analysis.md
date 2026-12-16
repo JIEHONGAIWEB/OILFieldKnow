@@ -1,7 +1,7 @@
 # dspdm-services 分析:架构、流程与 DB 表 / 字段
 
 **来源:** 直接读源码 `AI-PROJECTS/2-backend-serves/AAA-data-web-pdm/api-layer/dspdm-services`(2026-12-02),加上仓库自带的 `AGENTS.md`、`docs/ARCHITECTURE.md`。
-**背景文档:** [dspdm-repositories-framework.md](pdm-框架结构-dspdm-repositories-framework.md)(仓库地图)、[config-manager-mcp-new-application-flow.md](../config-manager-mcp/config-manager-mcp-new-application-flow.md)(文档格式参考)。
+**背景文档:** [dspdm-repositories-framework.md](pdm-框架结构-dspdm-repositories-framework.md)(仓库地图)、[config-manager-mcp-new-application-flow.md](新建租户app-全流程-config-manager-mcp-new-application-flow.md)(文档格式参考)。
 **验证程度:** 只读代码,**没有连库、没有运行服务**。表名和字段取自 DTO 注解和常量类,可信度高;标「未核对」的是没追到的部分。
 
 > 补充仓库地图文档第 4.1 / 第 8 节的空白:那份文档写"本机没有 dspdm-services 源码、内部模块划分未知"。现在源码在上面这个路径,模块划分见第 2 节。

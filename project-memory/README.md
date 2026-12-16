@@ -18,10 +18,10 @@ Rolling, append-friendly memory files an AI assistant should read at the start o
 
 ## Config Manager MCP
 
-- [config-manager-mcp/config-manager-mcp-overview.md](价值-新租户新房间-使用场景-config-manager-mcp-overview.md):结构化速览(解决什么问题 / 工具 / 理念 / 原理 / 步骤)
+- [config-manager-mcp/config-manager-mcp-overview.md](mcp价值-新租户新房间-使用场景-config-manager-mcp-overview.md):结构化速览(解决什么问题 / 工具 / 理念 / 原理 / 步骤)
 - [config-manager-mcp/config-manager-mcp-architecture-zh.md](mcp-架构图展示-config-manager-mcp-architecture-zh.md):详细文档(中文;6 个业务工具、鉴权与安全、DSIS 应用复制等)
 - [config-manager-mcp/config-manager-mcp-architecture.md](config-manager-mcp/config-manager-mcp-architecture.md):detailed documentation(英文版)
-- [config-manager-mcp/config-manager-mcp-new-application-flow.md](config-manager-mcp/config-manager-mcp-new-application-flow.md):新建 DFS Application 的流程图与各阶段必需信息(DSIS 配置 → UI 元数据 → 租户 onboarding/initialize)
+- [config-manager-mcp/config-manager-mcp-new-application-flow.md](新建租户app-全流程-config-manager-mcp-new-application-flow.md):新建 DFS Application 的流程图与各阶段必需信息(DSIS 配置 → UI 元数据 → 租户 onboarding/initialize)
 
 ## DSPDM
 
