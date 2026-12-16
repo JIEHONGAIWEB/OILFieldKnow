@@ -18,15 +18,15 @@ Rolling, append-friendly memory files an AI assistant should read at the start o
 
 ## Config Manager MCP
 
-- [config-manager-mcp/config-manager-mcp-overview.md](config-manager-mcp/config-manager-mcp-overview.md):结构化速览(解决什么问题 / 工具 / 理念 / 原理 / 步骤)
-- [config-manager-mcp/config-manager-mcp-architecture-zh.md](config-manager-mcp/config-manager-mcp-architecture-zh.md):详细文档(中文;6 个业务工具、鉴权与安全、DSIS 应用复制等)
+- [config-manager-mcp/config-manager-mcp-overview.md](价值-新租户新房间-使用场景-config-manager-mcp-overview.md):结构化速览(解决什么问题 / 工具 / 理念 / 原理 / 步骤)
+- [config-manager-mcp/config-manager-mcp-architecture-zh.md](mcp-架构图展示-config-manager-mcp-architecture-zh.md):详细文档(中文;6 个业务工具、鉴权与安全、DSIS 应用复制等)
 - [config-manager-mcp/config-manager-mcp-architecture.md](config-manager-mcp/config-manager-mcp-architecture.md):detailed documentation(英文版)
 - [config-manager-mcp/config-manager-mcp-new-application-flow.md](config-manager-mcp/config-manager-mcp-new-application-flow.md):新建 DFS Application 的流程图与各阶段必需信息(DSIS 配置 → UI 元数据 → 租户 onboarding/initialize)
 
 ## DSPDM
 
-- [dspdm/dspdm-repositories-framework.md](dspdm/dspdm-repositories-framework.md):11 个 GitLab 仓库的分组框架图(数据模型 / 后端服务 / 安全 / 前端 / 文档工具)、各仓库职责与依据等级、与 WPO 和 MCP 的关系
-- [dspdm/dspdm-services-analysis.md](dspdm/dspdm-services-analysis.md):DSPDM 服务分析
+- [dspdm/dspdm-repositories-framework.md](pdm-框架结构-dspdm-repositories-framework.md):11 个 GitLab 仓库的分组框架图(数据模型 / 后端服务 / 安全 / 前端 / 文档工具)、各仓库职责与依据等级、与 WPO 和 MCP 的关系
+- [dspdm/dspdm-services-analysis.md](api-流程传过-dspdm-services-analysis.md):DSPDM 服务分析
 
 ## DFS / Harmony
 

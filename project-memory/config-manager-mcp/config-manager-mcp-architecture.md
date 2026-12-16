@@ -1,7 +1,7 @@
 # Config Manager MCP: Detailed Documentation (English)
 
 **来源:** `config-manager-mcp-dev/docs/ARCHITECTURE.md`(2026-12-01 收录;以仓库文档为准)
-**关联:** [中文版](config-manager-mcp-architecture-zh.md)
+**关联:** [中文版](mcp-架构图展示-config-manager-mcp-architecture-zh.md)
 
 
 ## 1. What It Is

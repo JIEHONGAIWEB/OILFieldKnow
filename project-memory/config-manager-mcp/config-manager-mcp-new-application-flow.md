@@ -1,7 +1,7 @@
 # 新建 DFS Application:流程与必需信息(基于 Config Manager MCP)
 
 **来源:** 整理自 config-manager-mcp-dev 的 `skill_apis.py`、`agent-skill/skills/*/SKILL.md`、`harmony-extension/workflows/duplicate-dsis-app`(2026-12-02)。
-相关文档:[config-manager-mcp-overview.md](config-manager-mcp-overview.md)、[config-manager-mcp-architecture-zh.md](config-manager-mcp-architecture-zh.md)
+相关文档:[config-manager-mcp-overview.md](价值-新租户新房间-使用场景-config-manager-mcp-overview.md)、[config-manager-mcp-architecture-zh.md](mcp-架构图展示-config-manager-mcp-architecture-zh.md)
 
 ## 1. 先说结论
 

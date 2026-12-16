@@ -1,6 +1,6 @@
 # Config Manager MCP:结构化速览
 
-**来源:** 整理自 [config-manager-mcp-architecture-zh.md](config-manager-mcp-architecture-zh.md)(2026-12-01);细节、全部流程图与环境变量以原文为准。
+**来源:** 整理自 [config-manager-mcp-architecture-zh.md](mcp-架构图展示-config-manager-mcp-architecture-zh.md)(2026-12-01);细节、全部流程图与环境变量以原文为准。
 
 ## 1. 它解决什么问题
 

@@ -3,8 +3,8 @@
 **来源:** 直接读源码 `AI-PROJECTS/3-AI-agents/dspdm-mcp-dev/dspdm-mcp-dev`(2026-12-02):`server.py`、`tools/query.py`、`tools/sql_guard.py`、`tools/entities.py`、`tools/glossary.py`、`infra/*`、`deploy/sql/001_tenant_isolation.sql`、`evaluate/BASELINE.md`,以及仓库自带的 `README.md`、`AGENTS.md`、`docs/ARCHITECTURE.md`。
 **相关文档:**
 - [dspdm-mcp.md](../../api/mcp/dspdm-mcp.md):此前的摘要说明,**只读了项目文档、没读源码**。本文在它之上补源码级的表、字段、SQL 与流程图,不重复它的工具说明。
-- [dspdm-services-analysis.md](dspdm-services-analysis.md):后端服务分析,格式参照它。
-- [dspdm-repositories-framework.md](dspdm-repositories-framework.md):仓库地图。
+- [dspdm-services-analysis.md](api-流程传过-dspdm-services-analysis.md):后端服务分析,格式参照它。
+- [dspdm-repositories-framework.md](pdm-框架结构-dspdm-repositories-framework.md):仓库地图。
 
 **验证程度:** 只读代码,**没有运行服务、没有连库、没有跑测试**。表名与字段取自代码里的 SQL 文本,可信度高。库里视图的真实定义不在这个仓库,标「未核对」。
 
@@ -507,7 +507,7 @@ flowchart TD
 
 ## 15. 与前面仓库文档的对照
 
-[dspdm-repositories-framework.md](dspdm-repositories-framework.md) 第 4.3 节与第 5 节写的是:"`dspdm-mcp` 直接用 SQL 读库,与 Config Manager MCP 的 `pdm_api` 走 PDM Service 的读写是两条路"。**源码证实了这一点:**
+[dspdm-repositories-framework.md](pdm-框架结构-dspdm-repositories-framework.md) 第 4.3 节与第 5 节写的是:"`dspdm-mcp` 直接用 SQL 读库,与 Config Manager MCP 的 `pdm_api` 走 PDM Service 的读写是两条路"。**源码证实了这一点:**
 - 在 `.py`、`.toml`、`.txt` 里搜 `dspdmservice`、`/common`、`dspdm-services`、`BusinessAPI`,没有任何调用点,只有 `entities.py` 注释里提到的 `pymsp_plugin`(DFS 插件)。
 - 它的数据入口是目录库里登记的 `vw_*` 视图,不是 `BUSINESS_OBJECT` 元数据。
 - 写入能力完全没有(守卫拒绝一切非 SELECT),所以它不会触发 dspdm-services 的审计表(`USER_PERFORMED_OPR`、`BUS_OBJ_ATTR_CHANGE_HISTORY`)。同样,**它的查询在 DSPDM 一侧没有审计痕迹**,只有它自己的 `dspdm_query` 日志。

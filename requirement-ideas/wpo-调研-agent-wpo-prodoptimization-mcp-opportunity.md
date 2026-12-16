@@ -1,6 +1,6 @@
 # WPO ProdOptimization Service:能做什么 MCP
 
-**来源:** 读 `AI-PROJECTS/2-backend-serves/wpo-prodoptimization-service` 的 Controller、mapper、README、GET-API-DOCS,对照 [config-manager-mcp-architecture-zh.md](config-manager-mcp-architecture-zh.md) 的设计方法(2026-12-02)。
+**来源:** 读 `AI-PROJECTS/2-backend-serves/wpo-prodoptimization-service` 的 Controller、mapper、README、GET-API-DOCS,对照 [config-manager-mcp-architecture-zh.md](mcp-架构图展示-config-manager-mcp-architecture-zh.md) 的设计方法(2026-12-02)。
 **性质:** 方案设计,**没有写任何 MCP 代码,也没有实际调用过 WPO 接口**。
 
 ## 1. 先说结论
